@@ -1,12 +1,11 @@
 @echo off
 REM SunSirs daily fetch for Windows Task Scheduler.
-REM Program: this .bat
-REM Start in: oil_data_ingest (or leave blank — we cd to repo root)
+REM Uses shared Coding\.venv (same as morning / china_fuels jobs).
 
 cd /d "%~dp0.."
 
 set "PY="
-if exist "%~dp0..\.venv\Scripts\python.exe" set "PY=%~dp0..\.venv\Scripts\python.exe"
+if exist "%~dp0..\..\.venv\Scripts\python.exe" set "PY=%~dp0..\..\.venv\Scripts\python.exe"
 if not defined PY set "PY=python"
 
 echo [%DATE% %TIME%] Using: %PY%

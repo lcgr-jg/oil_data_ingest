@@ -57,7 +57,7 @@ def main_sunsirs(argv: list[str] | None = None) -> None:
 def main_jlc_cracks(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         description=(
-            "Fetch JLC China indie refinery cracks (Bloomberg) into "
+            "Fetch China BBG fuels series (cracks, export arb, guided) into "
             "data/processed/jlc/cracks.parquet"
         )
     )
@@ -92,6 +92,9 @@ def main_jlc_cracks(argv: list[str] | None = None) -> None:
         f"session={summary['session']} rows_total={summary['rows_total']} "
         f"upsert={summary['upsert']}"
     )
+    groups = summary.get("groups") or {}
+    if groups:
+        print(f"groups={groups}")
     for product, n in summary["products"].items():
         print(f"  {product}: {n} row(s) from Bloomberg")
 

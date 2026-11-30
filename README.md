@@ -4,14 +4,19 @@ Desk ingest jobs for public / API energy series. Apps (e.g. `sci_api`) should **
 
 Sources so far:
 - **SunSirs** China spot prices — multi-product parquet
-- **JLC** independent-refinery gasoline/diesel cracks via Bloomberg (`CHPZIRGC` / `CHPZIRDC`)
+- **JLC / China BBG** via Bloomberg into one table (`group` = cracks | export_arb | guided):
+  - cracks: `CHPZIRGC` / `CHPZIRDC` (USD/bbl)
+  - export arb: `CHPZSOGA` / `CHPZIRGA` (RMB/mt)
+  - guided: `CNNDGPSD` Shandong (RMB/mt)
 
 ## Setup
 
+Use the shared `Coding\.venv` (has `blpapi` for Bloomberg jobs). From `oil_data_ingest`:
+
 ```powershell
-cd oil_data_ingest
-python -m venv .venv
+cd ..
 .\.venv\Scripts\Activate.ps1
+cd oil_data_ingest
 pip install -e .
 ```
 
@@ -47,17 +52,19 @@ Upsert key: `(source, product, date)` — re-runs update the same day instead of
 
 Raw HTML (off by default; `--raw` only): `data/raw/sunsirs/{product}/{timestamp}.html`
 
-## JLC indie cracks (Bloomberg)
+## JLC / China BBG (Bloomberg)
 
-Config: `config/jlc_cracks.yaml`. Uses `desk_core.bloomberg` — **B-PIPE first**, falls back to desktop Terminal.
+Config: `config/jlc_cracks.yaml` (multi-group ticker registry). Uses `desk_core.bloomberg` — **B-PIPE first**, falls back to desktop Terminal.
 
 ```powershell
 python scripts/fetch_jlc_cracks.py
 python scripts/fetch_jlc_cracks.py --backfill-days 365
 ```
 
-Landing table: `data/processed/jlc/cracks.parquet`  
+Landing table: `data/processed/jlc/cracks.parquet` (filter on `group`)  
 Upsert key: `(source, ticker, date)`. Empty store → 365d backfill; later runs → 90d refresh.
+
+Export arb DES (RMB/mt): SOE = FOB Singapore − Sinopec Guangzhou ex-ref after tax; indie = FOB Singapore − FOB East China after tax.
 
 Requires sibling `desk_core` on `PYTHONPATH` or `pip install -e ../desk_core` (and Bloomberg entitlement).
 

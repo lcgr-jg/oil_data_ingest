@@ -1,30 +1,60 @@
-# JLC China independent-refinery cracks via Bloomberg (Index).
-# Methodology (DES): ex-refinery product after tax − cost of mainstream imported crude.
-# Units: USD/barrel. Daily.
+# China fuels via Bloomberg (JLC / related Index tickers).
+# One landing table; use `group` to section the desk report.
+#
+# Cracks: USD/bbl (ex-refinery after tax − mainstream imported crude).
+# Export arb + Shandong guided: RMB/mt.
 
 source: jlc
-provider: JLC International Pte Ltd
+provider: JLC International Pte Ltd / Bloomberg
 via: bloomberg
 field: PX_LAST
-unit: USD/bbl
+unit_default: USD/bbl
 
 landing:
+  # Multi-series table (cracks, export_arb, guided) — filter on `group`.
   cracks: data/processed/jlc/cracks.parquet
 
-# First empty store → backfill_days. Later runs → refresh_lookback_days (upsert).
 backfill_days: 365
 refresh_lookback_days: 90
 
-# B-PIPE first; on failure fall back to desktop Terminal (desk_core).
 bloomberg:
   prefer_bpipe: true
 
 tickers:
+  # --- cracks (USD/bbl) ---
   gasoline:
     bloomberg: "CHPZIRGC Index"
     label: "Indie gasoline crack (imported crude)"
+    group: cracks
+    unit: USD/bbl
     enabled: true
   diesel:
     bloomberg: "CHPZIRDC Index"
     label: "Indie diesel crack (imported crude)"
+    group: cracks
+    unit: USD/bbl
+    enabled: true
+
+  # --- gasoline export arb (RMB/mt) ---
+  # SOE: FOB Singapore − Sinopec Guangzhou ex-refinery after tax
+  soe_gas_arb:
+    bloomberg: "CHPZSOGA Index"
+    label: "SOE gasoline export arb (FOB Sing − Guangzhou ex-ref after tax)"
+    group: export_arb
+    unit: RMB/mt
+    enabled: true
+  # Indie: FOB Singapore − FOB East China after tax
+  indie_gas_arb:
+    bloomberg: "CHPZIRGA Index"
+    label: "Indie gasoline export arb (FOB Sing − FOB East China after tax)"
+    group: export_arb
+    unit: RMB/mt
+    enabled: true
+
+  # --- guided / administered (RMB/mt) ---
+  shandong_guided:
+    bloomberg: "CNNDGPSD Index"
+    label: "Shandong guided gasoline price"
+    group: guided
+    unit: RMB/mt
     enabled: true

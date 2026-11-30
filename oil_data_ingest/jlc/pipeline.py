@@ -1,4 +1,4 @@
-"""Config-driven JLC crack fetch → cracks.parquet."""
+"""Config-driven China BBG fetch → multi-group cracks.parquet."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ def run_jlc_cracks_fetch(
     source = config.get("source", "jlc")
     via = config.get("via", "bloomberg")
     field = config.get("field", "PX_LAST")
-    unit = config.get("unit", "USD/bbl")
+    unit_default = config.get("unit_default") or config.get("unit", "USD/bbl")
     landing = config.get("landing") or {}
     cracks_path = resolve_under_repo(
         landing.get("cracks", "data/processed/jlc/cracks.parquet")
@@ -40,10 +40,15 @@ def run_jlc_cracks_fetch(
     registry: dict[str, dict[str, Any]] = config.get("tickers") or {}
     selected = {k: v for k, v in registry.items() if v.get("enabled", True)}
     if not selected:
-        raise SystemExit("No JLC tickers enabled in config/jlc_cracks.yaml")
+        raise SystemExit("No tickers enabled in config/jlc_cracks.yaml")
 
     ticker_to_meta = {
-        meta["bloomberg"]: {"product": key, "label": meta.get("label", key)}
+        meta["bloomberg"]: {
+            "product": key,
+            "label": meta.get("label", key),
+            "group": meta.get("group", "cracks"),
+            "unit": meta.get("unit", unit_default),
+        }
         for key, meta in selected.items()
     }
     tickers = list(ticker_to_meta)
@@ -77,10 +82,11 @@ def run_jlc_cracks_fetch(
             {
                 "date": r["date"],
                 "product": meta["product"],
+                "group": meta["group"],
                 "ticker": r["ticker"],
                 "label": meta["label"],
                 "value": float(r["value"]),
-                "unit": unit,
+                "unit": meta["unit"],
                 "source": source,
                 "via": via,
                 "field": field,
@@ -95,6 +101,9 @@ def run_jlc_cracks_fetch(
     per_product = (
         new.groupby("product").size().astype(int).to_dict() if not new.empty else {}
     )
+    per_group = (
+        new.groupby("group").size().astype(int).to_dict() if not new.empty else {}
+    )
     return {
         "cracks_path": str(cracks_path),
         "window": window,
@@ -102,6 +111,7 @@ def run_jlc_cracks_fetch(
         "end": str(end.date()),
         "session": session,
         "products": per_product,
+        "groups": per_group,
         "rows_total": len(combined),
         "upsert": stats,
     }

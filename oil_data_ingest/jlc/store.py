@@ -1,4 +1,4 @@
-"""Append-only JLC crack store (single parquet)."""
+"""Append-only multi-series JLC / China BBG store (single parquet)."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import pandas as pd
 CRACK_COLUMNS = [
     "date",
     "product",
+    "group",
     "ticker",
     "label",
     "value",
@@ -27,6 +28,11 @@ def load_cracks(path: Path) -> pd.DataFrame:
     if not path.exists():
         return pd.DataFrame(columns=CRACK_COLUMNS)
     df = pd.read_parquet(path)
+    # Older landing files predate `group` — treat as cracks.
+    if "group" not in df.columns:
+        df["group"] = "cracks"
+    else:
+        df["group"] = df["group"].fillna("cracks")
     for col in CRACK_COLUMNS:
         if col not in df.columns:
             df[col] = pd.NA
@@ -40,7 +46,7 @@ def upsert_cracks(existing: pd.DataFrame, new: pd.DataFrame) -> tuple[pd.DataFra
 
     new = new[CRACK_COLUMNS].copy()
     if existing.empty:
-        combined = new.sort_values(["product", "date"]).reset_index(drop=True)
+        combined = new.sort_values(["group", "product", "date"]).reset_index(drop=True)
         return combined, {"added": len(new), "updated": 0, "unchanged": 0}
 
     existing = existing[CRACK_COLUMNS].copy()
@@ -53,7 +59,7 @@ def upsert_cracks(existing: pd.DataFrame, new: pd.DataFrame) -> tuple[pd.DataFra
 
     combined = pd.concat([existing, new], ignore_index=True)
     combined = combined.drop_duplicates(subset=_KEY, keep="last")
-    combined = combined.sort_values(["product", "date"]).reset_index(drop=True)
+    combined = combined.sort_values(["group", "product", "date"]).reset_index(drop=True)
 
     after_keys = set(map(tuple, combined[_KEY].itertuples(index=False, name=None)))
     added = len(after_keys - before_keys)
