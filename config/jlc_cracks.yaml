@@ -51,10 +51,30 @@ tickers:
     unit: RMB/mt
     enabled: true
 
+  # --- diesel export arb (RMB/mt) ---
+  soe_diesel_arb:
+    bloomberg: "CHPZSODA Index"
+    label: "SOE diesel export arb"
+    group: export_arb
+    unit: RMB/mt
+    enabled: true
+  indie_diesel_arb:
+    bloomberg: "CHPZIRDA Index"
+    label: "Indie diesel export arb"
+    group: export_arb
+    unit: RMB/mt
+    enabled: true
+
   # --- guided / administered (RMB/mt) ---
-  shandong_guided:
+  shandong_guided_gasoline:
     bloomberg: "CNNDGPSD Index"
-    label: "Shandong guided gasoline price"
+    label: "Shandong guided gasoline (retail standard)"
+    group: guided
+    unit: RMB/mt
+    enabled: true
+  shandong_guided_diesel:
+    bloomberg: "CNNDDPSD Index"
+    label: "Shandong guided diesel (retail standard)"
     group: guided
     unit: RMB/mt
     enabled: true

@@ -6,8 +6,8 @@ Sources so far:
 - **SunSirs** China spot prices — multi-product parquet
 - **JLC / China BBG** via Bloomberg into one table (`group` = cracks | export_arb | guided):
   - cracks: `CHPZIRGC` / `CHPZIRDC` (USD/bbl)
-  - export arb: `CHPZSOGA` / `CHPZIRGA` (RMB/mt)
-  - guided: `CNNDGPSD` Shandong (RMB/mt)
+  - export arb: gas `CHPZSOGA` / `CHPZIRGA`; diesel `CHPZSODA` / `CHPZIRDA` (RMB/mt)
+  - guided: Shandong gas `CNNDGPSD` / diesel `CNNDDPSD` (RMB/mt)
 
 ## Setup
 

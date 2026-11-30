@@ -33,6 +33,16 @@ def load_cracks(path: Path) -> pd.DataFrame:
         df["group"] = "cracks"
     else:
         df["group"] = df["group"].fillna("cracks")
+    # Renamed product key: shandong_guided → shandong_guided_gasoline.
+    if "product" in df.columns:
+        df["product"] = df["product"].replace(
+            {"shandong_guided": "shandong_guided_gasoline"}
+        )
+        if "label" in df.columns:
+            mask = df["product"] == "shandong_guided_gasoline"
+            df.loc[mask & df["label"].isin(["Shandong guided gasoline price", "Shandong guided"]), "label"] = (
+                "Shandong guided gasoline (retail standard)"
+            )
     for col in CRACK_COLUMNS:
         if col not in df.columns:
             df[col] = pd.NA
