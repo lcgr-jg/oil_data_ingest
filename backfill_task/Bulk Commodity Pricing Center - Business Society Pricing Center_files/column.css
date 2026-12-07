@@ -1,0 +1,493 @@
+﻿@charset "utf-8";
+/*all*/
+body, h1, h2, h3, h4, h5, h6, hr, p, blockquote,dl, dt, dd, ul, ol, li, pre, form, fieldset, legend, button, input, textarea, th, td{margin: 0;padding: 0;}
+body,button, input, select, textarea { font-size:12px;font-family:"Simsun"}
+button, input, select, textarea { vertical-align:middle;}
+h1, h2, h3, h4, h5, h6 { font-size: 100%; }
+address, cite, dfn, em, var { font-style: normal; } 
+fieldset, img { border: 0; } 
+button, input, select, textarea { font-size: 100%; } 
+UL,LI {DISPLAY: list-item;LIST-STYLE-TYPE: none;}
+.clearfix{*zoom:1;}
+.clearfix:after{content:'\20';display:block;height:0;clear:both;}
+a:link,a:visited{color:#333333;text-decoration: none;}
+a:hover{color:#ff6600;text-decoration: underline;}
+.cle{clear:both;}
+/*top*/
+.s-btn{vertical-align:middle\0;}
+/*布局*/
+.main1{clear:both;width:950px;margin:0 auto;*zoom:1;}
+.mainleft1{float:left;width:620px;display:inline;}
+.mainright1{float:right;width:320px;display:inline;}
+.mainleft2{float:left;width:320px;margin-right:10px;display:inline;}
+.mainright2{float:right;width:620px;display:inline;}
+.main{clear:both;width:950px;margin:0 auto;*zoom:1;}
+.main .mainleft-a{float:left;width:500px;margin-right:10px;display:inline;}
+.main .mainmiddle-a{float:left;width:200px;display:inline;}
+.main .mainright-a{float:right;width:230px;display:inline;}
+.main .mainleft-b{float:left;width:710px;display:inline;}
+.main .mainleft-b .m_w{clear:both;}
+.main .mainleft-b .m_w .m_wleft{float:left;width:350px;zoom:1;}
+.main .mainleft-b .m_w .m_wright{float:right;width:350px;zoom:1;}
+.main1 .ml{float:left;}
+.main1 .mr{float:right}
+.main1 .w230{width:230px;}
+.mt10{margin-bottom:10px;}
+/*共用样式*/
+.t14{font-size:14px;}
+.blue,a.blue:link,a.blue:visited{color:#21469f;}
+.grey,a.grey:link,a.grey:visited{color:#666666;}
+.red,a.red:link,a.red:visited{color:#ff0000;}
+.green,a.green:link,a.green:visited{color:#009900;}
+.pad_t15{clear:both;height:15px;width:100%;display:block;margin:0 0;padding:0 0;overflow:hidden;}
+.ifline{clear:both;border-bottom:1px dashed #ccddf5;display:block;height:5px;width:100%;overflow:hidden;margin-bottom:4px;}
+.colunm{BACKGROUND: url(https://www.100ppi.com/images/2011/all.gif) repeat-x 0px -48px;height:27px;clear:both;width:100%;overflow:hidden;}
+.colunm h3{float:left;font:bold 14px arial;color:#333333;BACKGROUND: url(https://www.100ppi.com/images/2011/all.gif) no-repeat 0px 0px;padding:5px 0px 3px 30px;}
+.colunm span{float:right;font:normal 12px "Simsun";color:#21469f;BACKGROUND: url(https://www.100ppi.com/images/2011/all.gif) no-repeat right 0px;display:block;width:65px;height:26px;overflow:hidden;text-align:right;padding:9px 10px 0px 0px;}
+.colunm span a:link,.colunm span a:visited{color:#21469f;}
+.colunm1{BACKGROUND: url(https://www.100ppi.com/images/2011/all.gif) repeat-x 0px -48px;height:27px;clear:both;width:100%;overflow:hidden;}
+.colunm1 h3{float:left;font:bold 14px arial;color:#333333;padding:8px 0px 3px 30px;border-left:1px solid #c7d7ff;BACKGROUND: url(https://www.100ppi.com/images/2011/all.gif) no-repeat -280px -511px;}
+.colunm1 span{float:right;font:normal 12px "Simsun";color:#21469f;display:block;width:65px;height:26px;overflow:hidden;text-align:right;padding:9px 10px 0px 0px;border-right:1px solid #c7d7ff;}
+.colunm1 span a:link,.colunm1 span a:visited{color:#21469f;}
+.colunm2{BACKGROUND: url(https://www.100ppi.com/images/2011/all.gif) repeat-x 0px -48px;height:28px;clear:both;width:100%;overflow:hidden;}
+.colunm2 h3{float:left;font:bold 14px arial;color:#333333;BACKGROUND: url(https://www.100ppi.com/images/2011/all.gif) no-repeat 0px 0px;padding:8px 0px 3px 30px;}
+.colunm2 span{float:right;font:normal 12px "Simsun";color:#21469f;BACKGROUND: url(https://www.100ppi.com/images/2011/all.gif) no-repeat right 0px;display:block;width:65px;height:26px;overflow:hidden;text-align:right;padding:9px 10px 0px 0px;}
+.col-bor{border:1px solid #c7d8ff;border-color:#aabfff #c7d8ff;background-color:#fafdff;zoom:1;}
+.col-bor-m{margin-top:-1px;}
+.colunmgrey{BACKGROUND: url(/images/2011/all.gif) repeat-x 0px -224px;height:28px;clear:both;width:100%;overflow:hidden;}
+.colunmgrey h3{float:left;font:bold 14px arial;color:#333333;BACKGROUND: url(/images/2011/all.gif) no-repeat 0px -174px;padding:8px 0px 3px 30px;}
+.colunmgrey span{float:right;font:normal 12px "Simsun";color:#21469f;BACKGROUND: url(/images/2011/all.gif) no-repeat right -174px;display:block;width:65px;height:26px;overflow:hidden;text-align:right;padding:9px 10px 0px 0px;}
+.cbnapic{clear:both;margin:0px auto;width:950px;padding:15px 0px;}/*通栏广告*/
+.bg230{clear:both;BACKGROUND: url(/images/2011/bg230.gif) repeat-y right 0px;zoom:1;}
+.bg230bor{float:right;width:230px;display:block;height:1px;overflow:hidden;background-color:#aabfff;margin-top:-1px;}
+.borbot{border-bottom:1px solid #c7d8ff;}
+/*pages*/
+.page-inc{text-align:center;background:#f5f5f5;padding-top:3px;padding-bottom:3px;}
+.page-inc a{border:1px solid #9BABE5;padding:2px 5px;background:#fff;color:#3D6B9F;margin-left:2px;margin-right:2px;}
+.page-inc a:hover{background:#3064B1;color:#fff;text-decoration:none;}
+.page-inc span{font-weight:bold;background:#3064B1;color:#fff;text-decoration:none;border:1px solid #9BABE5;padding:2px 5px;}
+/*location*/
+.location{margin-bottom:8px;padding-left:25px;color:#333;background:url(/images/2011/location.png) no-repeat left center;}
+.location a{color:#333;}
+.location span a{font-weight:normal;}
+.location span{font-weight:bold;color:#23459E;}
+/*风向标 共用*/
+.pr-bor{border-bottom:1px solid #aabfff;}
+.pr-bor h2{float:left;font:bold 18px "SimSun";color:#333333;BACKGROUND: url(https://www.100ppi.com/images/2011/all.gif) no-repeat 0px 0px;padding:7px 0px 3px 30px;}
+.pr-bor .forcol{float:right;margin-right:-55px;}
+.pr-bor .forcol li{float:left;font-size:12px;display:block;height:26px;overflow:hidden;text-align:right;padding:4px 10px 0px 0px;color:#333333;line-height:22px;}
+#forcoldown{position: absolute;border:1px solid #aabfff;margin:-1px 0px 0px 340px;zoom:1;}
+#forcoldown a,#forcoldown a:link,#forcoldown a:visited{clear:both;BACKGROUND: url(https://www.100ppi.com/images/2011/all.gif) #fafdff no-repeat -285px -440px;text-indent:20px;line-height:20px;height:20px;display:block;width:65px;}
+#forcoldown a:hover{background-color:#ecf3fc;}
+.pr-txt{clear:both;BACKGROUND: url(https://www.100ppi.com/images/2011/all.gif) #f3f3f3 no-repeat -278px -442px;line-heigth:20px;heigth:20px;color:#333333;padding-left:30px;margin:6px 0px;}
+.pr-pic{clear:both;text-align:center;padding:20px 10px 0px;}
+.pr-pic img{border:0px;}
+.ind-pr{clear:both;margin:5px 10px 0px;}
+.ind-pr ul{clear:both;border-bottom:1px dashed #ccddf5;zoom:1;height:19px;}
+.ind-pr li{float:left;line-height:20px;overflow:hidden;}
+.ind-pr .w1{BACKGROUND: url(/images/2011/all.gif) no-repeat -285px -440px;width:75px;text-indent:25px;}
+.ind-pr .w1a{width:75px;text-indent:25px;}
+.ind-pr .w2{width:60px;}
+.ind-pr .w3{width:40px;}
+.ind-pr .ind-prbg{background-color:#dee9f9;border-bottom-style:hidden;height:18px;}
+.pr-company{clear:both;width:300px;margin:10px 0px 0px 10px;*width:210px;}
+.pr-company li{float:left;width:190px;text-align:center;line-height:24px;height:70px;overflow:hidden;padding:3px 8px;display:block;}
+.pr-company li img{clear:both;border:1px solid #cccccc;}
+/*风向标详细*/
+.vane1bg{BACKGROUND: url(https://www.100ppi.com/images/2011/vane1bg.gif) repeat-y right 0px;zoom:1;}
+.bottombor3{float:right;width:230px;display:block;height:1px;overflow:hidden;background-color:#aabfff;}
+.vane-d-hd{height:19px;background-color:#F9F9F9;border-bottom:1px solid #E4E4E4;line-height:19px;color:#656565;padding:0px 5px 0px 10px;}
+.vane-d-hd a:link, .vane-d-hd a:visited{color:#656565;margin-left:5px;margin-right:5px;text-decoration:none;}
+.vane-d-hd a:hover, .vane-d-hd a:active{text-decoration:underline;color:#F8742C;margin-left:5px;margin-right:5px;}
+.fr{float:right;}
+.vane-hd-block {padding-top:15px;margin:0 auto;width:950px;height:60px;overflow:hidden;/*background:url(https://img.100ppi.com/uppic/2019/02/12/dd57a7a8fa6675f7d63cebb828363315.gif)  no-repeat 240px 15px;*/}
+.vane-hd-block h1{float:left;font: bold 23px "simhei";padding:0px 10px 0px 0px;line-height:60px;height:60px;display:block;background:url(https://www.100ppi.com/images/2011/vane-detail-logo.gif) #ffffff no-repeat 0px 8px;}
+.vane-hd-ads{float:right;height:60px;font: bold 24px "simhei";color:#ca2122;padding:15px 110px 0px 0px;display:block;}
+.vane-hd-nav{background:url(/images/2011/vane-hd-nav.gif) no-repeat top center;height:29px;line-height:29px;margin:0 auto;width:950px;overflow:hidden;}
+.vane-hd-nav ul{padding-left:120px;list-style:none;margin:0;}
+.vane-hd-nav ul li{float:left;font-size:14px;padding-right:16px;background:url(/images/2011/nav-s.png) right center no-repeat;padding-left:15px;}
+.vane-hd-nav ul li a:link, .vane-hd-nav ul li a:visited{font-size:14px;color:#fff;display:block;float:left;height:29px;line-height:29px;text-decoration:none;}
+.vane-hd-nav ul li a:hover{text-decoration:underline;}
+.vane-hd-nav ul li.vane-nav-last{background:none;padding-right:12px;}
+.vane-hd-nav ul .vhn-fr{float:right;font-size:12px;padding-right:10px;line-height:29px;}
+.vane-hd-nav ul .vhn-fr a:link,.vane-hd-nav ul .vhn-fr a:visited{color:#ffffff;}
+.vane-hd-page{clear:both;background:url(/images/2011/location.png) no-repeat left center;height:31px;line-height:31px;margin:0px auto;width:950px;overflow:hidden;}
+.vane-hd-page a:link, .vane-hd-page  a:visited{color:#666666;}
+.vane-hd-page span{float:left;display:block;padding-left:30px;color:#666666;}
+.clearfix{*zoom:1;}
+.clearfix:after{content:'\20';display:block;height:0;clear:both;}
+
+.pr-pr{clear:both;margin:8px 0px 0px;BACKGROUND: url(/images/2011/ind-debg.gif) repeat 0px 48px;}
+.pr-pr ul{clear:both;zoom:1;height:24px;font-size:14px;}
+.pr-pr li{float:left;line-height:24px;overflow:hidden;height:24px;}
+.pr-pr .w1{BACKGROUND: url(/images/2011/all.gif) no-repeat -285px -440px;width:270px;text-indent:25px;}
+.pr-pr .w11{BACKGROUND: url(/images/2011/all.gif) no-repeat -285px -440px;width:190px;text-indent:25px;}
+.pr-pr .w1a{width:270px;text-indent:25px;}
+.pr-pr .w11a{width:190px;text-indent:25px;}
+.pr-pr .w2{width:100px;}
+.pr-pr .w22{width:180px;}
+.pr-pr .w3{width:100px;}
+.pr-pr .w4{width:100px;}
+.pr-pr .w5{width:100px;}
+.pr-pr .ultit{background-color:#dee9f9;font:bold 12px "SimSun";height:23px;}
+.pr-clist{clear:both;padding:10px 10px;}
+.pr-clist .p-c-txt{clear:both;line-height:20px;border-bottom:1px dashed #c7d8ff;margin-bottom:5px;padding:0px 3px 5px;}
+.pr-clist li{clear:both;BACKGROUND: url(/images/2011/all.gif) no-repeat -287px -440px;text-indent:19px;line-height:20px;height:20px;}
+.pr-clist .flag{clear:both;width:100%;height:7px;display:block;BACKGROUND: url(/images/2011/line.gif) repeat-x 0px 2px;overflow:hidden;*margin-top:-5px;_margin-top:-5px;}
+.pr-clist .flag-tit{clear:both;width:100%;height:37px;line-height:37px;display:block;border-bottom:1px dashed #c7d8ff;margin-bottom:10px;background:none;font-size:14px;overflow:hidden;}
+.pr-clist .flag-tit a,.pr-clist .flag-tit a:link,.pr-clist .flag-tit a:visited{color:#21469f;}
+.pr-news{clear:both;padding:10px 10px;}
+.pr-news li{BACKGROUND: url(/images/2011/all.gif) no-repeat -287px -410px;text-indent:19px;line-height:20px;height:20px;}
+.pr-news li span{color:#666666;padding-left:10px;font-size:11px;}
+.pr-ba{clear:both;margin:7px 0px 0px;BACKGROUND: url(/images/2011/ind-debg.gif) repeat 0px 48px;}
+.pr-ba ul{clear:both;zoom:1;height:24px;}
+.pr-ba li{float:left;line-height:24px;overflow:hidden;}
+.pr-ba .w1{width:50px;text-align:center;}
+.pr-ba .w2{width:330px;}
+.pr-ba .w3{width:130px;}
+.pr-ba .w4{width:140px;}
+.pr-ba .ultit{background-color:#dee9f9;font-weight:bold;height:23px;}
+/*--价格快讯--*/
+.pr-cate{float:right;display:block;margin-right:-60px;}
+.pr-cate a,.pr-cate a:link,.pr-cate a:visited{float:left;display:block;width:56px;height:28px;overflow:hidden;margin-right:4px;zoom:1;text-align:center;font-size:12px;line-height:28px;padding-top:5px;color:#21469f;}
+.pr-cate .w1{BACKGROUND: url(/images/2011/pr-n-all.gif) no-repeat left 5px;font:bold 12px "Simsun";}
+.pr-cate .w2{BACKGROUND: url(/images/2011/pr-n-all.gif) no-repeat right 5px;font:normal 12px "Simsun";}
+.pr-news2{clear:both;BACKGROUND: url(/images/2011/pr-news2.gif) repeat-y right 0px;zoom:1;}
+.pr-news2 .pr-le{float:left;width:690px;display:inline;}
+.pr-news2 .pr-le li{clear:both;zoom:1;border-bottom:1px dashed #ccddf5;text-align:left;padding:8px 0px 10px;}
+.pr-news2 .pr-le .pr-news-tit{clear:both;BACKGROUND: url(/images/2011/all.gif) no-repeat -278px -405px;line-height:24px;font-size:14px;color:#21469f;padding:0px 30px;display:block;}
+.pr-news2 .pr-le .pr-news-tit span{font-size:12px;color:#666666;}
+.pr-news2 .pr-le .pr-news-txt{clear:both;font-size:12px;color:#333333;padding:0px 30px;line-height:18px;display:block;}
+.pr-news2 .pr-ri{float:right;width:250px;display:inline;overflow:hidden;}
+.pr-news2 .pr-ri .pr-c-tit{clear:both;font:bold 14px "Simsun";color:#333333;BACKGROUND: url(https://www.100ppi.com/images/2011/all.gif) no-repeat -278px -367px;padding:10px 10px 0px 30px;line-height:24px;}
+.pr-news2 .pr-ri .pr-c-txt{font-size:12px;line-height:18px;padding:2px 18px 10px 30px;word-break: break-all;}
+.pr-news2 .pr-ri .pr-c-txt a,.pr-news2 .pr-ri .pr-c-txt a:link,.pr-news2 .pr-ri .pr-c-txt a:visited{padding:0px 11px 0px 0px;}
+.pr-news2-bor{float:right;width:250px;display:block;height:1px;overflow:hidden;background-color:#aabfff;}
+/*--大宗商品涨榜top---现期表saf--*/
+.head3{width:950px;margin:0 auto;font-size:12px;}
+.head3 h1{background:url("https://www.100ppi.com/images/2011/logo-dzb.gif") no-repeat scroll 0 0 transparent;float:left;width:175px;margin:0 0;overflow:hidden;height:60px;}
+.head3 h2{background:url("https://www.100ppi.com/images/2011/BCI.png") no-repeat scroll 0 0 transparent;float:left;width:175px;margin:0 0;overflow:hidden;height:60px;}
+.head3 h2 A{height:60px;display:block;text-indent:-99999px;width:175px;}
+.head3 h1 A{height:60px;display:block;text-indent:-99999px;width:175px;}
+.head3 .head-m{float:left;width:680px;text-align:left;font-size:12px;}
+.head3 .head-m img{width:650px;height:60px;overflow:hidden;border:0px;margin:0px 10px;}
+.head3 .head-r{float:left;width:90px;text-align:left;font:normal 12px arial;margin-top:5px;}
+.head3 .head-r a:link,.head3 .head-r a:visited{display:block;clear:both;color:#333333;BACKGROUND: url(https://www.100ppi.com/images/2011/button.gif) #ffffff no-repeat 0px -5px;padding-left:20px;line-height:18px;}
+
+.head-3{width:950px;margin:0 auto;font-size:12px;}
+.head-3 h1{background:url("https://www.100ppi.com/images/2011/logo-dzb.gif") no-repeat scroll 0 0 transparent;float:left;width:175px;margin:0 0;overflow:hidden;height:60px;}
+.head-3 h2{background:url("https://www.100ppi.com/images/2011/BCI.png") no-repeat scroll 0 0 transparent;float:left;width:175px;margin:0 0;overflow:hidden;height:60px;}
+.head-3 h2 A{height:60px;display:block;text-indent:-99999px;width:175px;}
+.head-3 h1 A{height:60px;display:block;text-indent:-99999px;width:175px;}
+.head-3 .head-m{float:left;width:680px;text-align:left;font-size:12px;}
+.head-3 .head-m img{width:650px;height:60px;overflow:hidden;border:0px;margin:0px 10px;}
+.head-3 .head-r{float:left;width:90px;text-align:left;font:normal 12px arial;margin-top:5px;}
+.head-3 .head-r a:link,.head-3 .head-r a:visited{display:block;clear:both;color:#333333;BACKGROUND: url(https://www.100ppi.com/images/2011/button.gif) #ffffff no-repeat 0px -5px;padding-left:20px;line-height:18px;}
+.main1 .dzb-le{width:385px;}
+.main1 .dzb-ri{width:555px;}
+.dzb {clear:both;padding:6px 10px;background-color:#fafdff;zoom:1;text-align:left;}
+.dzb .dzb-tit{height:20px;background-color:#e9f1fb;}
+.dzb .dzb-tit li{float:left;line-height:20px;overflow:hidden;height:19px;}
+.dzb .dzb-txt{height:20px;border-bottom:1px dashed #ccddf5;}
+.dzb .dzb-txt li{float:left;line-height:20px;overflow:hidden;height:19px;}
+.dzb .dzb-txt a{color: #21469F;}
+.dzb .dzb-txt a:hover{color:#FF6600}
+.dzb .w1{width:90px;text-indent:20px;}
+.dzb .w1a{BACKGROUND:url(/images/2011/all.gif) no-repeat -285px -440px;width:90px;text-indent:20px;}
+.dzb .w2{width:55px;}
+.dzb .w110{width:110px;text-indent:20px;}
+.dzb .w110a{BACKGROUND:url(/images/2011/all.gif) no-repeat -285px -440px;width:110px;text-indent:20px;}
+.dzb .w60{width:60px;}
+.dzb .w3{width:80px;}
+.dzb .w4{width:80px;}
+.dzb .w70{width:70px;}
+.dzb .w5{width:58px;}
+.colunmgrey .cgr{float:right;font:normal 12px "Simsun";color:#21469f;BACKGROUND: url(/images/2011/all.gif) no-repeat right -174px;display:block;height:26px;overflow:hidden;text-align:right;padding:9px 10px 0px 0px;cursor:hand;}
+.colunmgrey .cgr span{font:normal 12px "Arial";display:inline;background:none;float:none;padding:0 0;}
+.dzb-btit{padding:10px 15px 3px;font:normal 20px "Simhei";line-height:35px;color:#09548b;text-align:center;}
+.dzb-btit a,.dzb-btit a:link,.dzb-btit a:visited{color:#09548b;}
+.dzb-btit span{font:normal 12px "Simsun";color:#666666;}
+.dzb-btxt{padding:0px 15px 5px;text-indent:24px; font:normal 13px "Simsun";line-height:22px;color:#333333;}
+.dzb-li p{clear:both;font:bold 13px "Simsun";line-height:20px;height:20px;color:#21469f;BACKGROUND: url(/images/2011/all.gif) no-repeat #e9f1fb -283px -380px;color:#333333;text-indent:20px;margin:0px 0px;padding:0px 0px;}
+.dzb-li ul{clear:both;height:21px;border-bottom:1px dashed #ccddf5;zoom:1;overflow:hidden;}
+.dzb-li li{line-height:21px;height:21px;}
+.dzb-li .w1{float:left;font-size:13px;display:block;BACKGROUND:url(/images/2011/all.gif) no-repeat -285px -440px;text-indent:20px;width:400px;}
+.dzb-li .w2{float:right;display:block;font-size:12px;color:#666666;line-height:21px;width:85px;}
+.dzb8{width:710px;overflow:hidden;}
+.dzb8a{width:604px;overflow:hidden;}
+.dzb-hei{height:709px;}
+.dzb8 .dzb8-a{width:720px;}
+.dzb8 .dzb8-a .ml{display:block;float:left;width:350px;margin:0px 10px 15px 0px;overflow:hidden;}
+.dintr{margin:0px 15px;font:normal 12px "Simsun";color:#333333;line-height:20px;border-bottom:1px dashed #ccddf5;padding:8px 0px;}
+.dcont{margin:8px 15px;}
+.dcont a{line-height:20px;}
+.dcont li{BACKGROUND:url(/images/2011/all.gif) no-repeat -285px -440px;text-indent:20px;line-height:20px;}
+.dlink{clear:both;padding:7px 10px;border-top:1px solid #c7d8ff;}
+.dlink p{clear:both;font:bold 12px "Simsun";line-height:18px;height:18px;color:#21469f;BACKGROUND: url(/images/2011/all.gif) no-repeat #e9f1fb -283px -380px;color:#333333;text-indent:20px;margin:0px 0px;padding:0px 0px;display:block;border-top:5px solid #fafdff;border-bottom:2px solid #fafdff}
+.dlink a,.dlink  a:link,.dlink a:visited{float:left;width:99px;line-height:20px;height:20px;overflow:hidden;display:block;BACKGROUND:url(/images/2011/all.gif) no-repeat -285px -440px;text-indent:20px;}
+.dzb-month{clear:both;width:90px;POSITION:absolute;border:1px solid #c7d8ff;background-color:#fafdff;margin:0px 0px 0px 463px;}
+.dzb-month li{clear:both;BACKGROUND: url(https://www.100ppi.com/images/2011/all.gif) no-repeat #fafdff -282px -440px;text-indent:20px;height:20px;line-height:20px;}
+.txtbz{clear:both;line-height:20px;font-size:12px;margin:5px 0px 0px;background-color:#f4f4f4;color:#666666;text-indent:20px;}
+/*现期表saf*/
+.head3 .xqb-h h1{background:url(/images/2011/logo-xqb.gif) no-repeat;float:left;width:175px;margin:0 0;overflow:hidden;height:60px;}
+.xqb-tit{clear:both;font:normal 20px "simhei";text-align:center;line-height:38px;padding-top:5px;color:#21469f;}
+.xqb-tit span{display:block;clear:both;font:normal 12px "SimSun";color:#666666;padding:0px 0px 10px;}
+.title2{display:block;clear:both;font:normal 12px "SimSun";color:#666666;padding:0px 0px 10px;}
+.ftab td{line-height:20px;padding:0px 3px;}
+.ftab .w1{BACKGROUND: url(https://www.100ppi.com/images/2011/all.gif) no-repeat #fafdff -282px -440px;text-indent:20px;}
+.ftab .w2{padding-left:10px}
+.ftab .stit{font:bold 14px "SimSun";color:#21469f;height:20px;line-height:20px;background-color:#e9f1fb;text-align:center;}
+.xqb-f{text-align:center;}
+.xqb-f .w1{font:normal 12px "SimSun";width:52px;}
+.xqb-f .w2{font:normal 12px "SimSun";width:40px;}
+.xqb-f .w3{font:normal 12px "SimSun";width:40px;}
+.xqb-f .w4a{clear:both;padding:5px 0px 0px;}
+/*现电表saf*/
+.head3 .xdb-h h1{background:url(/images/2011/logo-xdb.gif) no-repeat;float:left;width:175px;margin:0 0;overflow:hidden;height:60px;}
+/*--display--*/
+.toocle-hidden{display:none;}
+.toocle-show{}
+
+/*外盘表*/
+.head3 .wpb-h h1{background:url(/images/2011/logo_wpb.png) no-repeat;float:left;width:175px;margin:0 0;overflow:hidden;height:60px;}
+.q8 {
+    background-color: #FAFDFF;
+    border-color: #AABFFF #C7D8FF #C7D8FF;
+    border-style: solid;
+    border-width: 1px;
+    padding: 10px 10px 10px 5px;
+    overflow: hidden;
+    border-top:none;
+}
+.q8 li {
+    background: url("https://www.100ppi.com/images/2011/all.gif") no-repeat scroll -281px -440px transparent;
+    float: left;
+    font-size: 12px;
+    line-height: 18px;
+    text-indent: 25px;
+    width: 83px;
+}
+.q8 li a:link, .q8 li a:visited, .q8a li a:link, .q8a li a:visited, .q8c li a:link, .q8c li a:visited, .cbna-cate1 li a:link, .cbna-cate1 li a:visited {
+    color: #21469F;
+}
+
+
+
+
+/*主体二 样式*/
+.content{width:950px; margin:0px auto; padding-bottom:10px;}
+.list{height:160px; margin-bottom:24px;}
+.list2{height:160px;}
+.list_a{float:left; width:385px; margin-right:10px;}
+.list_b{float:left; width:555px;}
+.title{height:28px; background-image:url(https://www.100ppi.com/images/2011/all.gif); background-position:0px -48px;}
+.title_a{width:24px; height:28px; background-image:url(https://www.100ppi.com/images/2011/all.gif); float:left}
+.title_a2{width:24px; height:28px; background-image:url(https://www.100ppi.com/images/2011/all.gif); background-position:-3px 0px; float:left}
+.title_b{float:left; line-height:28px; font-size:14px; font-weight:bold}
+.title_b span{font-size:12px; font-weight:normal; float:right; margin-right:6px;}
+.title_b span a{color:#21469F}
+.title_c{width:4px; height:28px; background-image:url(https://www.100ppi.com/images/2011/all.gif); background-position:-296px 0px; float:right}
+.list_bottom{height:118px; border:#ABBEFF 1px solid; border-top:none; width:363px; padding:6px 10px; background-color:#F9FDFF}
+.bottom_a{height:60px; border-bottom:#CFDDF7 1px dotted; line-height:19px; text-indent:24px; overflow:hidden}
+.bottom_a a{color:#21469F}
+.history{width:44px; height:44px; margin:10px 10px 0px 0px; float:left}
+.his_list{float:left; height:40px; margin-top:10px; width:308px;}
+.his_list ul li{line-height:24px;}
+.his_list ul li a{color:#22459F}
+.his_list ul li span{color:#999999; float:right; }
+.bottom_r{height:126px; width:555px; padding:3px 0px;}
+
+.bottom_r_c{height:20px; border-bottom:#CCDCF5 1px dotted; line-height:21px; _line-height:20px;}
+
+.w355{width:350px; padding-left:5px;}
+.w520{width:520px; padding-left:5px;}
+
+
+.hzmt{width:928px; height:88px; border:#C8D7FF 1px solid; margin:0px auto; background-color:#F9FDFF; padding:10px;}
+.cbnalink{ line-height:22px;}
+.cbnalink span{margin:0px 6px;}
+
+
+
+
+/*detail-tmpl 样式*/
+.detail{width:950px; margin:0px auto; padding-bottom:10px;}
+.content_left{width:640px; margin-right:10px; float:left;}
+.content_left_bottom{width:600px; background-color:#F5FAFE; padding:10px 20px; }
+.content_right{width:300px; float:left; background-color:#F9FDFF}
+.content_left2{width:640px; margin-right:10px; float:left;}
+.content_right2{width:300px; float:left; background-color:#F9FDFF}
+.name{line-height:30px; color:#04005E; text-align:center; font-size:24px; font-weight:bold} /*border-bottom:#BECDE4 1px solid; */
+.name2{height:24px; line-height:24px; text-align:center}
+.name2 span{color:#A20012; margin-left:20px;}
+.det_main{line-height:22px; margin-top:20px; text-indent:28px; font-size:14px;}
+.det_main2{line-height:22px; text-indent:28px; font-size:14px;}
+.print{text-align:right; margin-right:20px; line-height:24px; }
+.print a{color:#2146A1}
+.pd_left{padding-left:10px;}
+.ps{border:#CADBEB 1px solid; margin-top:26px;}
+.ps2{background-color:#FFFFFF; border-bottom:#ABACAE 1px solid; border-right:#ABACAE 1px solid; line-height:16px; padding:4px; color:#666666}
+.right_bottom{width:298px; border:#ABBFFE 1px solid; border-top:none; padding-bottom:10px;}
+.right_bottom2{width:298px; border:#ABBFFE 1px solid; border-top:none; padding-bottom:10px;}
+.aboutdzb{ text-indent:28px; line-height:22px; width:278px; margin:0px 10px; padding:10px 0px; border-bottom:#999999 1px dotted}
+.phone{padding:10px;}
+.phone ul li{ list-style-type:disc; line-height:22px; margin-left:16px; }
+.phone ul li span{ color:#666666}
+.w266{width:274px;}
+
+
+.more ul{ background-color:#e9f2fb;}
+.more ul li{ line-height:22px; border-bottom:#aabffe 1px dotted; padding:0px 10px;}
+.b-title h3{
+	    font-size: 14px;
+    padding: 10px 178px 5px;
+    
+}
+
+
+
+/*声明 样式*/
+.sm {
+    background: none repeat scroll 0 0 #FFFFFF;
+    border-color: #CADBEA #ABABAD #ABABAD #CADBEA;
+    border-style: solid;
+    border-width: 1px;
+    color: #777777;
+    line-height: 16px;
+    margin-top: 15px;
+    padding: 6px;
+}
+
+.tab{ line-height:27px; margin-right:14px;}
+
+
+
+
+.main-a{width:948px; margin:0 auto; padding:10px 0; border:#C6D8FE 1px solid; margin-bottom:14px;}
+.channel{height:22px; line-height:22px; padding-left:20px; background:url(https://www.100ppi.com/images/2011/all.gif) -286px -378px no-repeat; border-bottom:#EEF1F8 1px solid }
+.channel a{color:#22479F}
+.channel a:hover{color:#FF6600}
+.channel span{color:#22479F; font-weight:bold; margin-right:24px; float:left}
+.channel ul li{ width:77px; float:left}
+
+
+
+
+/*买入机会-列表页*/
+.list-c {
+    padding: 10px;
+}
+
+.list-c ul li {
+    background: url("https://www.100ppi.com/images/2011/black-li.gif") no-repeat scroll left center transparent;
+    font-size: 14px;
+    height: 26px;
+    line-height: 26px;
+    padding-left: 10px;
+}
+.blueq, a.blueq:link, a.blueq:visited {
+    color: #22479F;
+    text-decoration: underline;
+}
+.list-c ul li span {
+    color: #777777;
+    font-size: 12px;
+    float:right;
+}
+.bottom {
+    border-bottom: 1px dashed #CCDCF5;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+}
+
+.toocle11{display:none;}
+.toocle12{display:}
+.name11{line-height:30px;  color:#04005E; text-align:center; font-size:18px; font-weight:bold}
+.aboutdzb11{ text-indent:21px; line-height:22px; width:278px; margin:0px 10px; padding:10px 0px; border-bottom:#999999 1px dotted}
+
+.mt-r{
+     _margin-top:-1047px;
+}
+
+.q_title{height:28px; background-image:url(https://www.100ppi.com/images/2011/all.gif); background-position:0px -48px;}
+.q_title_a{width:24px; height:28px; background-image:url(https://www.100ppi.com/images/2011/all.gif); float:left}
+.q_title_b{float:left; line-height:28px; font-size:14px; font-weight:bold}
+.q_title_c{width:4px; height:28px; background-image:url(https://www.100ppi.com/images/2011/all.gif); background-position:-296px 0px; float:right}
+.q_right_bottom{width:248px; border:#ABBFFE 1px solid; border-top:none; padding-bottom:10px;}
+.q_aboutdzb{ text-indent:28px; line-height:22px; width:228px; margin:0px 10px; padding:10px 0px; border-bottom:#999999 1px dotted}
+
+/*商品动态*/
+.list-event{padding:10px;}
+.list-event ul{margin-bottom:15px;}
+.list-event ul li{background: url("https://www.100ppi.com/images/2011/black-li.gif") no-repeat scroll left center;font-size: 14px;line-height: 26px;padding-left: 10px;height:26px;}
+.list-event ul li span{color:#777;font-size:12px;}
+
+.tmslinkbox {
+    z-index: 99;
+    width: 73px;
+    height: 120px;
+    position: fixed;
+    top: 208px;
+    right: 0px;
+}
+
+ #tab {background: #f8f8fa;height: 32px;border-bottom: 1px solid #d4d4d4;}
+	 #tab li {float: left;font-weight: bold;line-height: 32px;font-size: 12px;padding:0 26px;}
+	#tab li.cur {display: block; float: left;
+    font-size: 12px; background: #ffffff;
+    border-top: 2px solid #2772b6;
+    border-left: 1px solid #d4d4d4;
+    border-right: 1px solid #d4d4d4;
+    border-bottom: 2px solid #fff;
+    text-align: center;
+    height: 30px;
+    line-height: 30px;
+    margin-top:-1px;
+    margin-left:-1px;
+}
+#content .k_p {
+    display: none;
+}
+#content .k_p img{margin:10px 0px 10px 30px;float:left;}
+.bd{border: 1px solid #d4d4d4;margin-bottom:20px;}
+#content .k_p hr{height:194px;width:1px;background:#d4d4d4;border:none;margin:55px 0 0;padding:0;float: left;}
+#content .k_p .txt{width:185px;padding-left:24px;line-height:26px;color:#333333;}
+#content .k_p h1{padding:20px 0;color:#005e8c;font-size:12px;line-height:12px;text-align:center;}
+#content .k_p .txt p{text-indent:2em;margin-bottom:24px;}
+
+/*商品价格*/
+.table_01{width:100%;border-collapse:collapse;}
+.table_01 th {
+  background: #E1EAF9;
+  /*font-size: 14px;*/
+  /*font-weight: bold;*/
+  text-align: center;
+  padding:10px;
+}
+.table_01 td{
+	text-align:center;
+	padding:10px 4px;
+	borad
+}
+.table_01 tr:nth-child(odd){
+	background:#F3F3F3;
+}
+.spec_name{color: #22449E !important;text-decoration: none;}
+/**/
+/*2024*/
+.zsiframebox{text-align:center;padding:12px 0;background:#ffffff;}
+.djbox{padding:10px;height:350px;line-height:28px;}
+.djbox .error{display:block;text-align:center;padding-top:14px;color:#ff0000;}
+.djbox hr{border:0;background:#c8d5fc;height:1px;margin:12px 0;}
+.dis-flex{display:flex;}
+.align-center{align-items:center;}
+.justify-content-between{justify-content:space-between;}
+.dj-input{width:100%;height:28px;margin:8px 0;text-align:center;box-sizing:border-box;}
+.djjg{border:0;outline:none;color:#ff0000;text-align:center;width:50%;font-size:14px;font-weight:bold;}
+.btn-jsdj{display:block;margin:12px auto;width:100%;border:0;padding:10px;background:#57a3ec;color:#ffffff;cursor:pointer;}
+.btn-jsdj:hover{background:#359cff;}
+.even-wbg{background:#ffffff !important;}
+.w470{width:470px;}
+/**/
+
+

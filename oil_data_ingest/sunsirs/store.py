@@ -8,7 +8,6 @@ import pandas as pd
 
 from oil_data_ingest.sunsirs.parse import PRICE_COLUMNS
 
-# Natural key for idempotent daily upserts across products.
 _KEY = ["source", "product", "date"]
 
 
@@ -38,7 +37,6 @@ def upsert_prices(existing: pd.DataFrame, new: pd.DataFrame) -> tuple[pd.DataFra
         return combined, {"added": len(new), "updated": 0, "unchanged": 0}
 
     existing = existing[PRICE_COLUMNS].copy()
-    # Normalize date dtype before key merge (parquet may round-trip as datetime64).
     for frame in (existing, new):
         frame["date"] = pd.to_datetime(frame["date"]).dt.date
         frame["source_product_id"] = frame["source_product_id"].astype(str)

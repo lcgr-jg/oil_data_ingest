@@ -14,7 +14,9 @@ PRICE_COLUMNS = [
     "product_label",
     "sector",
     "price",
+    "price_net",
     "unit",
+    "tax_basis",
     "source",
     "source_product_id",
     "source_url",
@@ -29,14 +31,17 @@ def parse_product_page(
     source_product_id: int | str,
     source_url: str,
     unit: str,
+    tax_basis: str = "vat",
     source: str = "sunsirs",
     fetched_at: datetime | None = None,
+    price_net: float | None = None,
 ) -> pd.DataFrame:
     """
     Extract the spot table (Commodity / Sectors / Price / Date).
 
     Pages typically expose ~6 recent daily prints; we keep all of them so the
     first run backfills a short history and later runs refresh overlapping dates.
+    price_net may be filled later by normalize.attach_net_prices.
     """
     soup = BeautifulSoup(html, "lxml")
     fetched_at = fetched_at or datetime.now(timezone.utc)
@@ -51,7 +56,6 @@ def parse_product_page(
         if len(cells) != 4:
             continue
         commodity, sector, price_raw, date_raw = cells
-        # Skip header row.
         if commodity.lower() == "commodity" or date_raw.lower() == "date":
             continue
         try:
@@ -66,7 +70,9 @@ def parse_product_page(
                 "product_label": commodity,
                 "sector": sector,
                 "price": price,
+                "price_net": price_net,
                 "unit": unit,
+                "tax_basis": tax_basis,
                 "source": source,
                 "source_product_id": str(source_product_id),
                 "source_url": source_url,
@@ -78,7 +84,6 @@ def parse_product_page(
         raise ValueError(f"Price table empty on {source_url}")
 
     out = pd.DataFrame(rows, columns=PRICE_COLUMNS)
-    # One print per calendar date per product (page should already be unique).
     return out.drop_duplicates(subset=["product", "date"], keep="first")
 
 

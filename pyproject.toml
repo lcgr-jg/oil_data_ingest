@@ -26,6 +26,10 @@ bloomberg = [
 
 [project.scripts]
 fetch-sunsirs = "oil_data_ingest.cli:main_sunsirs"
+backfill-sunsirs-dj = "oil_data_ingest.cli:main_sunsirs_dj_backfill"
+build-sunsirs-product-dim = "oil_data_ingest.cli:main_sunsirs_product_dim"
+validate-sunsirs-overlap = "oil_data_ingest.cli:main_sunsirs_validate"
+plot-sunsirs-history = "oil_data_ingest.cli:main_sunsirs_history_plot"
 fetch-jlc-cracks = "oil_data_ingest.cli:main_jlc_cracks"
 
 [tool.setuptools.packages.find]

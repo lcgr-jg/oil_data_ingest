@@ -1,48 +1,239 @@
-# SunSirs China spot prices — multi-product registry.
-# One landing table for all products; flip enabled or pass --product on the CLI.
+# SunSirs (and future Argus/Bloomberg) product registry.
+# Each product has name / unit / tax_basis plus one or more `sources` entries.
+# Active scrape uses the first enabled source with source: sunsirs.
+# Later: add {source: bloomberg, source_id: "TICKER Index"} beside sunsirs
+# without changing pipeline code beyond a thin provider adapter.
 #
-# Unit is not printed on the UK product pages; RMB/mt is the usual SunSirs
-# China commodity convention. Override per product if you learn otherwise.
+# tax_basis documents what the quoted print includes:
+#   vat+ct  — VAT and consumption tax embedded
+#   vat     — VAT only (no CT in the quote / product)
+#   ex_tax  — already net of VAT (and CT if applicable)
 
-source: sunsirs
-unit_default: RMB/mt
+vat_rate: 0.13
+
+# Consumption tax strip (gasoline & naphtha only). CT RMB/mt = cny_per_liter × L/t.
+consumption_tax:
+  gasoline:
+    cny_per_liter: 1.52
+    liters_per_tonne: 1388
+  naphtha:
+    cny_per_liter: 1.52
+    liters_per_tonne: 1385
 
 landing:
-  # Single multi-product series (upsert on source + product + date).
   prices: data/processed/sunsirs/prices.parquet
+  # 100ppi /dj/ historical benchmark backfill (separate from daily UK scrape).
+  history: data/processed/sunsirs/benchmark_history.parquet
+  product_dim: data/processed/sunsirs/product_dim.parquet
+  catalog_csv: data/reference/sunsirs_ppid_catalog.csv
   raw_dir: data/raw/sunsirs
 
-# Energy sector IDs taken from the SunSirs UK product sidebar.
+# 100ppi.com/dj/ backfill defaults. Daily UK scrape is unchanged.
+backfill:
+  default_start: "2015-12-31"
+  pause_s: 2.0
+  stop_after_empty: 2
+  max_days: 60
+
 products:
+  # --- fuels (existing) ---
+  # ppid = 100ppi /dj/ product id. Default assumption: same as UK source_id.
   gasoline:
-    id: 437
-    url: https://www.sunsirs.com/uk/prodetail-437.html
+    name: Gasoline
+    unit: RMB/mt
+    tax_basis: vat+ct
     enabled: true
+    sources:
+      - source: sunsirs
+        source_id: 437
+        ppid: 437
+        url: https://www.sunsirs.com/uk/prodetail-437.html
   diesel:
-    id: 490
-    url: https://www.sunsirs.com/uk/prodetail-490.html
+    name: Diesel
+    unit: RMB/mt
+    tax_basis: vat+ct
     enabled: true
+    sources:
+      - source: sunsirs
+        source_id: 490
+        ppid: 490
+        url: https://www.sunsirs.com/uk/prodetail-490.html
   fuel_oil:
-    id: 387
-    url: https://www.sunsirs.com/uk/prodetail-387.html
+    name: Fuel Oil
+    unit: RMB/mt
+    tax_basis: vat
     enabled: true
+    sources:
+      - source: sunsirs
+        source_id: 387
+        ppid: 387
+        url: https://www.sunsirs.com/uk/prodetail-387.html
   lpg:
-    id: 158
-    url: https://www.sunsirs.com/uk/prodetail-158.html
+    name: LPG
+    unit: RMB/mt
+    tax_basis: vat
     enabled: true
+    sources:
+      - source: sunsirs
+        source_id: 158
+        ppid: 158
+        url: https://www.sunsirs.com/uk/prodetail-158.html
+
+  # --- naphtha / aromatics / olefins / oxygenates (petchem incentives) ---
+  naphtha:
+    name: Naphtha
+    unit: RMB/mt
+    tax_basis: vat+ct
+    enabled: true
+    sources:
+      - source: sunsirs
+        source_id: 882
+        ppid: 882
+        url: https://www.sunsirs.com/uk/prodetail-882.html
+  propylene:
+    name: Propylene
+    unit: RMB/mt
+    tax_basis: vat
+    enabled: true
+    sources:
+      - source: sunsirs
+        source_id: 505
+        ppid: 505
+        url: https://www.sunsirs.com/uk/prodetail-505.html
+  px:
+    name: PX
+    unit: RMB/mt
+    tax_basis: vat
+    enabled: true
+    sources:
+      - source: sunsirs
+        source_id: 968
+        ppid: 968
+        url: https://www.sunsirs.com/uk/prodetail-968.html
+  mtbe:
+    name: MTBE
+    unit: RMB/mt
+    tax_basis: vat
+    enabled: true
+    sources:
+      - source: sunsirs
+        source_id: 677
+        ppid: 677
+        url: https://www.sunsirs.com/uk/prodetail-677.html
+  ethylene:
+    name: Ethylene
+    unit: RMB/mt
+    tax_basis: vat
+    enabled: true
+    # Only UK ethylene page found: prodetail-985. On-page history ends 2022-07-23.
+    # Searched sectors-14 / home / sdetail — no alternate monomer ID (glycol/oxide only).
+    # ppid 985 is NOT in sunsirs_ppid_catalog.csv; trying same id on /dj/ anyway.
+    sources:
+      - source: sunsirs
+        source_id: 985
+        ppid: 985
+        url: https://www.sunsirs.com/uk/prodetail-985.html
+  pta:
+    name: PTA
+    unit: RMB/mt
+    tax_basis: vat
+    enabled: true
+    sources:
+      - source: sunsirs
+        source_id: 356
+        ppid: 356
+        url: https://www.sunsirs.com/uk/prodetail-356.html
+  butadiene:
+    name: 1,3-butadiene
+    unit: RMB/mt
+    tax_basis: vat
+    enabled: true
+    sources:
+      - source: sunsirs
+        source_id: 886
+        ppid: 886
+        url: https://www.sunsirs.com/uk/prodetail-886.html
+  # SunSirs UK title is "Xylene" (prodetail-1222); used as mixed xylene for incentives.
+  mixed_xylene:
+    name: Mixed xylene
+    unit: RMB/mt
+    tax_basis: vat
+    enabled: true
+    sources:
+      - source: sunsirs
+        source_id: 1222
+        ppid: 1222
+        url: https://www.sunsirs.com/uk/prodetail-1222.html
+  toluene:
+    name: Toluene
+    unit: RMB/mt
+    tax_basis: vat
+    enabled: true
+    sources:
+      - source: sunsirs
+        source_id: 177
+        ppid: 177
+        url: https://www.sunsirs.com/uk/prodetail-177.html
+  benzene:
+    name: Benzene
+    unit: RMB/mt
+    tax_basis: vat
+    enabled: true
+    sources:
+      - source: sunsirs
+        source_id: 120
+        ppid: 120
+        url: https://www.sunsirs.com/uk/prodetail-120.html
+  pp:
+    name: PP
+    unit: RMB/mt
+    tax_basis: vat
+    enabled: true
+    # Catalog labels 718 as PP (raffia); fibre grade is 1311 — confirm if needed.
+    sources:
+      - source: sunsirs
+        source_id: 718
+        ppid: 718
+        url: https://www.sunsirs.com/uk/prodetail-718.html
+
+  # --- optional / off ---
   thermal_coal:
-    id: 369
-    url: https://www.sunsirs.com/uk/prodetail-369.html
+    name: Thermal Coal
+    unit: RMB/mt
+    tax_basis: vat
     enabled: false
+    sources:
+      - source: sunsirs
+        source_id: 369
+        ppid: 369
+        url: https://www.sunsirs.com/uk/prodetail-369.html
   coke:
-    id: 346
-    url: https://www.sunsirs.com/uk/prodetail-346.html
+    name: Coke
+    unit: RMB/mt
+    tax_basis: vat
     enabled: false
+    sources:
+      - source: sunsirs
+        source_id: 346
+        ppid: 346
+        url: https://www.sunsirs.com/uk/prodetail-346.html
   coking_coal:
-    id: 1121
-    url: https://www.sunsirs.com/uk/prodetail-1121.html
+    name: Coking coal
+    unit: RMB/mt
+    tax_basis: vat
     enabled: false
+    sources:
+      - source: sunsirs
+        source_id: 1121
+        ppid: 1121
+        url: https://www.sunsirs.com/uk/prodetail-1121.html
   dme:
-    id: 684
-    url: https://www.sunsirs.com/uk/prodetail-684.html
+    name: DME
+    unit: RMB/mt
+    tax_basis: vat
     enabled: false
+    sources:
+      - source: sunsirs
+        source_id: 684
+        ppid: 684
+        url: https://www.sunsirs.com/uk/prodetail-684.html

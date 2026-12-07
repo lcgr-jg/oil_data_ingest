@@ -1,0 +1,243 @@
+document.write("<script language='javascript' src='https://www.100ppi.com/js/jquery-1.4.4.min.js'><\/script>");
+document.write("<script language='javascript' src='https://www.100ppi.com/js/jquery.tools.min.js'><\/script>");
+document.write("<script language='javascript' src='https://www.100ppi.com/js/jquery.form.js'><\/script>");
+document.write("<script language='javascript' src='https://www.100ppi.com/js/jquery.validate.js'><\/script>");
+
+function setEditorHTMLContents(FCKEditorName, ToolbarSet)
+{
+  ToolbarSet = ToolbarSet || '100ppi';
+  var oFCKeditor = new FCKeditor(FCKEditorName);
+  oFCKeditor.Width = 600;
+  oFCKeditor.Height = 300;
+  oFCKeditor.ToolbarSet = ToolbarSet;
+  oFCKeditor.ReplaceTextarea();
+}
+
+function setEditorHTMLContents_big(FCKEditorName, ToolbarSet)
+{
+  ToolbarSet = ToolbarSet || '100ppi';
+  var oFCKeditor = new FCKeditor(FCKEditorName);
+  oFCKeditor.Width = 600;
+  oFCKeditor.Height = 700;
+  oFCKeditor.ToolbarSet = ToolbarSet;
+  oFCKeditor.ReplaceTextarea();
+}
+
+function isEmail(string)
+{
+  if (string.length != 0) {
+    if (string.charAt(0)=="." || string.charAt(0)=="@"|| string.indexOf('@', 0) == -1 || string.indexOf('.', 0) == -1 || string.lastIndexOf("@")==string.length-1 || string.lastIndexOf(".") ==string.length-1)
+      return false;
+  }
+   return true;
+}
+
+function setDateinputLocalize(lang)
+{
+  var localize_cn = {
+     months:        '一月,二月,三月,四月,五月,六月,七月,八月,九月,十月,十一月,十二月',
+     shortMonths:   '一月,二月,三月,四月,五月,六月,七月,八月,九月,十月,十一月,十二月',
+     days:          '周日,周一,周二,周三,周四,周五,周六',
+     shortDays:     '日,一,二,三,四,五,六'
+  };
+
+  if (lang == 'cn')
+    $.tools.dateinput.localize(lang, localize_cn);
+}
+
+function setValidateDefaults(language)
+{
+  var message_cn = {
+    required: "必填字段。",
+    remote: "请修正该字段。",
+    email: "请输入正确格式的电子邮件。（xxx@xxx.xxx）",
+    url: "请输入有效的网址。（http://www.xxx.com）",
+    date: "请输入有效的日期。",
+    dateISO: "请输入有效的日期 (ISO)。",
+    number: "请输入有效的数字。",
+    digits: "只能输入整数。",
+    creditcard: "请输入有效的信用卡号。",
+    equalTo: "请再次输入相同的值。",
+    accept: "请输入拥有有效后缀名的字符串。",
+    maxlength: jQuery.validator.format("请输入一个长度最多是 {0} 的字符串。"),
+    minlength: jQuery.validator.format("请输入一个长度最少是 {0} 的字符串。"),
+    rangelength: jQuery.validator.format("请输入一个长度介于 {0} 和 {1} 之间的字符串。"),
+    range: jQuery.validator.format("请输入一个介于 {0} 和 {1} 之间的值。"),
+    max: jQuery.validator.format("请输入一个最大为 {0} 的值。"),
+    min: jQuery.validator.format("请输入一个最小为 {0} 的值。")
+  };
+
+  if (language == 'cn')
+    $.extend($.validator.messages, message_cn);
+
+  $.validator.setDefaults({
+    errorClass: 'validate_error',
+    validClass: 'validate_valid'
+  });
+}
+//setValidateDefaults('cn');
+
+function radioChecked(id, val, chked)
+{
+  var $this;
+  var checked = false;
+
+  $('[name^=' + id + ']').each( function () {
+    $this = $(this);
+    if (val != '' && $this.val() == val) {
+      $this.attr('checked', true);
+      checked = true;
+      return;
+    }
+  });
+
+  if (! checked && chked)
+    $this.attr('checked', true);
+}
+//radioChecked('type_id', '<{$type_id}>', true);
+
+function checkBoxChecked(name, vals)
+{
+  $('[name^=' + name + ']').each( function () {
+    var $this = $(this);
+    for(i in vals) {
+      var val = vals[i];
+      if (val != '' && $this.val() == val) {
+        $this.attr('checked', true);
+        break;
+      }
+    }
+  });
+}
+//var vals = ['<{$type_id}>'];
+//checkBoxChecked('type_id', vals);
+
+function chkAll(btn, name)
+{
+  $('#' + btn).click( function() {
+    var chked = $(this).attr('checked');
+    $('[name^=' + name + ']').each( function() {
+      $(this).attr('checked', chked);
+    });
+  });
+}
+//checkAll('btn_checkall', 'ids');
+
+function getBj(){
+	  document.getElementById("bjy").className="mtitle1";
+	  document.getElementById("zxy").className="mtitle2";
+		document.getElementById("zixun").className="toocle1";
+    document.getElementById("baojia").className="toocle2";
+}
+	
+function getZx(){
+	  document.getElementById("bjy").className="mtitle2";
+	  document.getElementById("zxy").className="mtitle1";
+		document.getElementById("zixun").className="toocle2";
+		document.getElementById("baojia").className="toocle1";
+		
+}
+
+function check_minfo(flag)
+{
+  var $login = $('#login');
+  var $passwd = $('#passwd');
+  var $npasswd = $('#npasswd');
+  var $company = $('#company');
+  var $category = $('#category');
+  var $firstname = $('#firstname');
+  var $address = $('#address');
+  var $tel = $('#tel');
+  var $fax = $('#fax');
+  var $mobile = $('#mobile');
+  var $email = $('#email');
+  
+  var loginval=$.trim($login.val());
+  var pwdval=$.trim($passwd.val());
+  if (loginval == '') {
+    alert('请输入帐号！');
+    $login.focus();
+    return false;
+  }
+  else if (checkerr(loginval)==1) {
+    alert('帐号请用0-9的数字和a-z的小写字母和下划线_，不允许空格等字符（如!@#$%^-）。');
+    $login.focus();
+    return false;
+  }
+  else if (loginval.length <4 || loginval.length >16) {
+    alert('帐号长度4-16个字符！');
+    $login.focus();
+    return false;
+  }
+
+  else if (pwdval == '' || $.trim($npasswd.val()) == '') {
+    alert('请输入密码和确认密码！');
+    $passwd.focus();
+    return false;
+  }
+  else if (pwdval.length <4 || pwdval.length >16) {
+    alert('密码长度4-16个字符！');
+    $passwd.focus();
+    return false;
+  }
+  else if (pwdval != $.trim($npasswd.val())) {
+    alert('两次输入的密码不一致请确认！');
+    $passwd.focus();
+    return false;
+  }
+  else if ($.trim($company.val()) == '' && flag=='1') {
+    alert('请填写企业名称！');
+    $company.focus();
+    return false;
+  }
+  else if ($.trim($category.val()) == '' && flag=='1') {
+    alert('请选择类别！');
+    $category.focus();
+    return false;
+  }
+  else if ($.trim($firstname.val()) == '' && (flag=='2' || flag=='3') ) {
+    alert('请填写联系人！');
+    $firstname.focus();
+    return false;
+  }
+//  else if ($.trim($address.val()) == '') {
+//    alert('请输入地址！');
+//    $address.focus();
+//    return false;
+//  }
+  else if ($.trim($tel.val()) == '') {
+    alert('请填写电话！');
+    $tel.focus();
+    return false;
+  }
+//  else if ($.trim($fax.val()) == '') {
+//    alert('请输入传真！');
+//    $fax.focus();
+//    return false;
+//  }
+//  else if ($.trim($mobile.val()) == '') {
+//    alert('请输入手机！');
+//    $mobile.focus();
+//    return false;
+//  }
+//  else if (! isEmail($.trim($email.val()))) {
+//    alert('请输入正确的邮件地址！');
+//    $email.focus();
+//    return false;
+//  }
+
+  return true;
+}
+
+function checkerr(string)
+{
+	var i=0;
+	for (i=0; i<string.length; i++)
+	{
+		if((string.charAt(i) < '0' || string.charAt(i) > '9') && (string.charAt(i) < 'a' || string.charAt(i) > 'z')  && (string.charAt(i)!='_')) 
+		{
+				return 1;
+		}
+	}
+	return 0;//pass
+}

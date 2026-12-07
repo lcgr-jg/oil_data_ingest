@@ -11,6 +11,7 @@ import yaml
 
 from oil_data_ingest.paths import CONFIG_DIR, resolve_under_repo
 from oil_data_ingest.sunsirs.client import SunsirsClient
+from oil_data_ingest.sunsirs.normalize import attach_net_prices
 from oil_data_ingest.sunsirs.parse import parse_product_page
 from oil_data_ingest.sunsirs.store import load_prices, save_prices, upsert_prices
 
@@ -19,6 +20,25 @@ def load_config(path: Path | None = None) -> dict[str, Any]:
     cfg_path = path or (CONFIG_DIR / "sunsirs.yaml")
     with cfg_path.open(encoding="utf-8") as f:
         return yaml.safe_load(f)
+
+
+def sunsirs_source(meta: dict[str, Any]) -> dict[str, Any] | None:
+    """
+    Resolve the active SunSirs endpoint for a product.
+
+    Prefers meta['sources'] entries with source==sunsirs; falls back to legacy
+    top-level id/url keys so older YAML still works.
+    """
+    for entry in meta.get("sources") or []:
+        if str(entry.get("source", "")).lower() == "sunsirs":
+            return entry
+    if "id" in meta or "source_id" in meta or "url" in meta:
+        return {
+            "source": "sunsirs",
+            "source_id": meta.get("source_id", meta.get("id")),
+            "url": meta.get("url"),
+        }
+    return None
 
 
 def select_products(
@@ -54,16 +74,18 @@ def run_sunsirs_fetch(
     """
     Fetch selected SunSirs product pages and upsert into one prices table.
 
-    Raw HTML is off by default — the parquet landing table is the durable
-    store. Pass save_raw=True only when debugging parse failures.
+    Continues past per-product failures and returns them in ``failures`` so
+    missing IDs/endpoints are listed rather than guessed. On-page history
+    (~6 prints) is backfilled on every successful parse.
 
-    Returns a small summary dict for the CLI (paths, per-product row counts).
+    Returns a summary dict for the CLI.
     """
     config = load_config(config_path)
-    source = config.get("source", "sunsirs")
-    unit_default = config.get("unit_default", "RMB/mt")
+    unit_default = "RMB/mt"
     landing = config.get("landing") or {}
-    prices_path = resolve_under_repo(landing.get("prices", "data/processed/sunsirs/prices.parquet"))
+    prices_path = resolve_under_repo(
+        landing.get("prices", "data/processed/sunsirs/prices.parquet")
+    )
     raw_dir = resolve_under_repo(landing.get("raw_dir", "data/raw/sunsirs"))
 
     selected = select_products(
@@ -79,32 +101,77 @@ def run_sunsirs_fetch(
     fetched_at = datetime.now(timezone.utc)
     frames: list[pd.DataFrame] = []
     per_product: dict[str, int] = {}
+    failures: list[dict[str, str]] = []
+    warnings: list[str] = []
 
     for key, meta in selected.items():
-        url = meta["url"]
-        html = client.get_html(url)
-        if save_raw:
-            # Keep raw HTML so we can re-parse if the tidy schema evolves.
-            stamp = fetched_at.strftime("%Y%m%dT%H%M%SZ")
-            out_raw = raw_dir / key / f"{stamp}.html"
-            out_raw.parent.mkdir(parents=True, exist_ok=True)
-            out_raw.write_text(html, encoding="utf-8")
+        src = sunsirs_source(meta)
+        if src is None or not src.get("url") or src.get("source_id") is None:
+            failures.append(
+                {
+                    "product": key,
+                    "source_id": str((src or {}).get("source_id", "")),
+                    "url": str((src or {}).get("url", "")),
+                    "error": "no sunsirs source_id/url in config",
+                }
+            )
+            continue
 
-        frame = parse_product_page(
-            html,
-            product=key,
-            source_product_id=meta["id"],
-            source_url=url,
-            unit=meta.get("unit", unit_default),
-            source=source,
-            fetched_at=fetched_at,
-        )
-        per_product[key] = len(frame)
-        frames.append(frame)
+        url = str(src["url"])
+        source_id = src["source_id"]
+        unit = meta.get("unit", unit_default)
+        tax_basis = str(meta.get("tax_basis", "vat"))
+        provider = str(src.get("source", "sunsirs"))
+
+        try:
+            html = client.get_html(url)
+            if save_raw:
+                stamp = fetched_at.strftime("%Y%m%dT%H%M%SZ")
+                out_raw = raw_dir / key / f"{stamp}.html"
+                out_raw.parent.mkdir(parents=True, exist_ok=True)
+                out_raw.write_text(html, encoding="utf-8")
+
+            frame = parse_product_page(
+                html,
+                product=key,
+                source_product_id=source_id,
+                source_url=url,
+                unit=unit,
+                tax_basis=tax_basis,
+                source=provider,
+                fetched_at=fetched_at,
+            )
+            frame = attach_net_prices(frame, config)
+            # Flag severely stale on-page history (e.g. ethylene stuck in 2022).
+            latest = pd.to_datetime(frame["date"]).max()
+            age_days = (pd.Timestamp.today().normalize() - latest.normalize()).days
+            if age_days >= 30:
+                warnings.append(
+                    f"{key} id={source_id}: on-page history ends {latest.date()} "
+                    f"({age_days}d old) — backfilled as published, treat as stale"
+                )
+            per_product[key] = len(frame)
+            frames.append(frame)
+        except Exception as exc:
+            failures.append(
+                {
+                    "product": key,
+                    "source_id": str(source_id),
+                    "url": url,
+                    "error": f"{type(exc).__name__}: {exc}",
+                }
+            )
 
     new = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+    if not new.empty:
+        new = attach_net_prices(new, config)
     existing = load_prices(prices_path)
+    # Backfill tax_basis / price_net on legacy rows when possible.
+    if not existing.empty:
+        existing = attach_net_prices(existing, config)
     combined, stats = upsert_prices(existing, new)
+    if not combined.empty:
+        combined = attach_net_prices(combined, config)
     save_prices(combined, prices_path)
 
     return {
@@ -112,4 +179,6 @@ def run_sunsirs_fetch(
         "products": per_product,
         "rows_total": len(combined),
         "upsert": stats,
+        "failures": failures,
+        "warnings": warnings,
     }

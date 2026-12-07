@@ -1,0 +1,445 @@
+﻿category_id,category,ppid,name_cn,name_en
+11,energy,158,液化气,LPG
+11,energy,346,焦炭,Coke
+11,energy,369,动力煤,Thermal coal
+11,energy,387,燃料油,Fuel oil
+11,energy,437,汽油,Gasoline
+11,energy,490,柴油,Diesel
+11,energy,684,二甲醚,Dimethyl ether (DME)
+11,energy,882,石脑油,Naphtha
+11,energy,897,液化天然气,LNG
+11,energy,947,石油焦,Petroleum coke
+11,energy,1036,WTI原油,WTI crude oil
+11,energy,1121,炼焦煤,Coking coal
+11,energy,1127,Brent原油,Brent crude oil
+11,energy,1310,燃料油380CST,Fuel oil 380CST
+11,energy,1764,煅后焦,Calcined petroleum coke
+12,nonferrous,97,金属钕,Neodymium metal
+12,nonferrous,108,金属镨,Praseodymium metal
+12,nonferrous,113,金属镝,Dysprosium metal
+12,nonferrous,238,金属硅,Silicon metal
+12,nonferrous,263,氧化钕,Neodymium oxide
+12,nonferrous,308,氧化镨,Praseodymium oxide
+12,nonferrous,309,氧化镝,Dysprosium oxide
+12,nonferrous,310,镨钕合金,Praseodymium-neodymium alloy
+12,nonferrous,311,镝铁合金,Dysprosium-iron alloy
+12,nonferrous,379,铅,Lead
+12,nonferrous,431,锌,Zinc
+12,nonferrous,432,镍,Nickel
+12,nonferrous,482,铝,Aluminium
+12,nonferrous,492,锡,Tin
+12,nonferrous,524,铜,Copper
+12,nonferrous,544,白银,Silver
+12,nonferrous,551,黄金,Gold
+12,nonferrous,602,钴,Cobalt
+12,nonferrous,711,镨钕氧化物,Praseodymium-neodymium oxide
+12,nonferrous,766,镁,Magnesium
+12,nonferrous,909,锑(1#),Antimony (1#)
+12,nonferrous,1767,仲钨酸铵,Ammonium paratungstate (APT)
+12,nonferrous,1768,白钨精矿,Scheelite concentrate
+12,nonferrous,1769,黑钨精矿,Wolframite concentrate
+12,nonferrous,1770,镓,Gallium
+12,nonferrous,1771,锗,Germanium
+12,nonferrous,1772,五氧化二钒,Vanadium pentoxide
+12,nonferrous,1774,电解锰,Electrolytic manganese
+13,steel,195,热轧板卷,Hot-rolled coil
+13,steel,257,中厚板,Medium-heavy plate
+13,steel,259,无缝管,Seamless pipe
+13,steel,300,彩涂板,Colour-coated sheet
+13,steel,301,镀锌板,Galvanized sheet
+13,steel,318,冷轧板,Cold-rolled sheet
+13,steel,634,不锈钢板,Stainless steel plate
+13,steel,740,线材,Wire rod
+13,steel,927,螺纹钢,Rebar
+13,steel,961,铁矿石(澳),Iron ore (Australian)
+13,steel,1154,硅铁,Ferrosilicon
+13,steel,1155,锰硅,Silicomanganese
+13,steel,1230,钢坯,Steel billet
+13,steel,1300,不锈钢,Stainless steel
+13,steel,1307,废钢,Scrap steel
+13,steel,1570,不锈钢卷,Stainless steel coil
+14,chemicals,89,尿素,Urea
+14,chemicals,120,纯苯,Benzene
+14,chemicals,123,氢氟酸,Hydrofluoric acid
+14,chemicals,168,苯乙烯,Styrene
+14,chemicals,177,甲苯,Toluene
+14,chemicals,218,醋酸,Acetic acid
+14,chemicals,222,乙二醇,Ethylene glycol (MEG)
+14,chemicals,226,轻质纯碱,Light soda ash
+14,chemicals,231,萤石,Fluorspar
+14,chemicals,236,硫酸,Sulphuric acid
+14,chemicals,258,苯胺,Aniline
+14,chemicals,355,盐酸,Hydrochloric acid
+14,chemicals,368,烧碱,Caustic soda
+14,chemicals,427,硫磺,Sulphur
+14,chemicals,438,环氧丙烷,Propylene oxide
+14,chemicals,439,环氧氯丙烷,Epichlorohydrin
+14,chemicals,463,多晶硅,Polysilicon
+14,chemicals,464,苯酚,Phenol
+14,chemicals,468,正丁醇(工业级),n-Butanol (industrial grade)
+14,chemicals,489,异辛醇,2-Ethylhexanol (2-EH)
+14,chemicals,505,丙烯,Propylene
+14,chemicals,518,醋酸乙酯,Ethyl acetate
+14,chemicals,538,DOP,DOP
+14,chemicals,541,苯酐,Phthalic anhydride
+14,chemicals,557,冰晶石,Cryolite
+14,chemicals,558,氟化铝,Aluminium fluoride
+14,chemicals,559,三聚氰胺,Melamine
+14,chemicals,582,丙酮,Acetone
+14,chemicals,584,丙烯酸,Acrylic acid
+14,chemicals,608,三氯甲烷,Chloroform
+14,chemicals,640,电石,Calcium carbide
+14,chemicals,643,溴素,Bromine
+14,chemicals,645,钛白粉,Titanium dioxide
+14,chemicals,648,焦亚硫酸钠,Sodium metabisulfite
+14,chemicals,660,顺酐,Maleic anhydride
+14,chemicals,677,MTBE,MTBE
+14,chemicals,708,黄磷,Yellow phosphorus
+14,chemicals,709,磷酸,Phosphoric acid
+14,chemicals,720,白炭黑,Precipitated silica
+14,chemicals,723,硝酸,Nitric acid
+14,chemicals,733,碳酸锂(工业级),Lithium carbonate (industrial grade)
+14,chemicals,736,活性炭,Activated carbon
+14,chemicals,737,重质纯碱,Dense soda ash
+14,chemicals,741,硫酸铵,Ammonium sulphate
+14,chemicals,742,环己酮,Cyclohexanone
+14,chemicals,751,有机硅DMC,Silicone DMC
+14,chemicals,758,双氧水,Hydrogen peroxide
+14,chemicals,759,氯化钾(进口),Potassium chloride (imported)
+14,chemicals,762,硫酸钾,Potassium sulphate
+14,chemicals,778,甲醛,Formaldehyde
+14,chemicals,785,磷酸一铵,Monoammonium phosphate (MAP)
+14,chemicals,786,DMF,DMF
+14,chemicals,788,"1,4-丁二醇","1,4-Butanediol (BDO)"
+14,chemicals,795,乙醇,Ethanol
+14,chemicals,817,甲醇,Methanol
+14,chemicals,837,己二酸,Adipic acid
+14,chemicals,856,环氧乙烷,Ethylene oxide
+14,chemicals,886,丁二烯,Butadiene
+14,chemicals,939,二氯甲烷,Dichloromethane
+14,chemicals,941,异丙醇,Isopropanol
+14,chemicals,942,丁酮,Methyl ethyl ketone (MEK)
+14,chemicals,964,炭黑,Carbon black
+14,chemicals,965,液氨,Liquid ammonia
+14,chemicals,967,硝酸铵,Ammonium nitrate
+14,chemicals,968,PX,Paraxylene (PX)
+14,chemicals,970,醋酐,Acetic anhydride
+14,chemicals,975,聚合MDI,Polymeric MDI
+14,chemicals,1020,正丙醇,n-Propanol
+14,chemicals,1061,碳酸钾,Potassium carbonate
+14,chemicals,1062,硝酸钾,Potassium nitrate
+14,chemicals,1095,TDI,TDI
+14,chemicals,1162,碳酸锂(电池级),Lithium carbonate (battery grade)
+14,chemicals,1222,混二甲苯,Mixed xylene
+14,chemicals,1239,氢氧化锂(工业级),Lithium hydroxide (industrial grade)
+14,chemicals,1249,己内酰胺,Caprolactam
+14,chemicals,1283,聚丙烯酰胺,Polyacrylamide
+14,chemicals,1284,聚合氯化铝,Polyaluminium chloride
+14,chemicals,1287,R22,R22
+14,chemicals,1288,R134a,R134a
+14,chemicals,1301,双酚A,Bisphenol A
+14,chemicals,1302,甲酸,Formic acid
+14,chemicals,1304,环氧树脂,Epoxy resin
+14,chemicals,1312,磷酸铁锂,Lithium iron phosphate (LFP)
+14,chemicals,1316,丙二醇,Propylene glycol
+14,chemicals,1317,小苏打,Sodium bicarbonate
+14,chemicals,1332,二甘醇,Diethylene glycol
+14,chemicals,1333,碳酸二甲酯,Dimethyl carbonate
+14,chemicals,1340,MIBK,MIBK
+14,chemicals,1344,醋酸丁酯,Butyl acetate
+14,chemicals,1346,DBP,DBP
+14,chemicals,1347,异丁醛,Isobutyraldehyde
+14,chemicals,1348,片碱,Caustic soda flakes
+14,chemicals,1350,四氢呋喃,Tetrahydrofuran (THF)
+14,chemicals,1355,新戊二醇,Neopentyl glycol
+14,chemicals,1364,环己烷,Cyclohexane
+14,chemicals,1365,N-甲基吡咯烷酮,N-Methylpyrrolidone (NMP)
+14,chemicals,1367,磷酸(湿法),Phosphoric acid (wet process)
+14,chemicals,1368,氢氧化锂(电池级),Lithium hydroxide (battery grade)
+14,chemicals,1378,氢氟酸(出口),Hydrofluoric acid (export)
+14,chemicals,1385,硼酸(进口),Boric acid (imported)
+14,chemicals,1396,丙烯酸丁酯,Butyl acrylate
+14,chemicals,1397,丙烯酸异辛酯,2-Ethylhexyl acrylate
+14,chemicals,1461,四氯乙烯,Tetrachloroethylene
+14,chemicals,1462,三乙胺,Triethylamine
+14,chemicals,1465,乙二醇丁醚,Ethylene glycol butyl ether
+14,chemicals,1467,六偏磷酸钠,Sodium hexametaphosphate
+14,chemicals,1468,丙酸,Propionic acid
+14,chemicals,1469,磷酸二氢钾,Monopotassium phosphate
+14,chemicals,1470,三乙醇胺,Triethanolamine
+14,chemicals,1471,一水柠檬酸,Citric acid monohydrate
+14,chemicals,1472,葡萄糖,Glucose
+14,chemicals,1473,葡萄糖酸钠,Sodium gluconate
+14,chemicals,1474,过硫酸铵,Ammonium persulfate
+14,chemicals,1475,氢氧化钾,Potassium hydroxide
+14,chemicals,1476,草酸,Oxalic acid
+14,chemicals,1477,叔丁醇,tert-Butanol
+14,chemicals,1478,二乙二醇丁醚,Diethylene glycol butyl ether
+14,chemicals,1479,乙二醇乙醚,Ethylene glycol ethyl ether
+14,chemicals,1480,乙二醇甲醚,Ethylene glycol methyl ether
+14,chemicals,1481,无水柠檬酸,Citric acid anhydrous
+14,chemicals,1482,丙二醇甲醚醋酸酯,Propylene glycol methyl ether acetate (PMA)
+14,chemicals,1483,二乙醇胺,Diethanolamine
+14,chemicals,1484,正庚烷,n-Heptane
+14,chemicals,1486,过硫酸钠,Sodium persulfate
+14,chemicals,1487,甲酸钠,Sodium formate
+14,chemicals,1488,DMAC,DMAC
+14,chemicals,1489,磷酸氢二钠,Disodium phosphate
+14,chemicals,1491,无水氯化钙,Calcium chloride anhydrous
+14,chemicals,1492,聚合硫酸铁,Polyferric sulfate
+14,chemicals,1493,磷酸三钠,Trisodium phosphate
+14,chemicals,1494,二价酸酯MDBE,Dibasic ester (DBE)
+14,chemicals,1495,对甲苯磺酸,p-Toluenesulfonic acid
+14,chemicals,1496,乙二醇乙醚醋酸酯,Ethylene glycol ethyl ether acetate
+14,chemicals,1497,硫脲,Thiourea
+14,chemicals,1498,氢氧化钙,Calcium hydroxide
+14,chemicals,1499,丙二醇甲醚,Propylene glycol methyl ether (PM)
+14,chemicals,1500,二水氯化钙,Calcium chloride dihydrate
+14,chemicals,1501,复合碳源-1型,Composite carbon source type 1
+14,chemicals,1502,磷酸二氢钠,Monosodium phosphate
+14,chemicals,1504,元明粉,Sodium sulphate anhydrous (元明粉 listing)
+14,chemicals,1505,甲基丙烯酸,Methacrylic acid
+14,chemicals,1506,二乙二醇乙醚,Diethylene glycol ethyl ether
+14,chemicals,1507,甲酸钾,Potassium formate
+14,chemicals,1508,过硫酸钾,Potassium persulfate
+14,chemicals,1509,异氟尔酮,Isophorone
+14,chemicals,1511,柠檬酸钠,Sodium citrate
+14,chemicals,1512,三甘醇,Triethylene glycol (三甘醇 listing)
+14,chemicals,1513,无水醋酸钠,Sodium acetate anhydrous
+14,chemicals,1515,焦磷酸钠,Sodium pyrophosphate
+14,chemicals,1516,氨基磺酸,Sulfamic acid
+14,chemicals,1517,DCAC,DCAC
+14,chemicals,1518,间二甲苯,m-Xylene
+14,chemicals,1519,二丙二醇,Dipropylene glycol
+14,chemicals,1521,硼砂,Borax
+14,chemicals,1523,五水硫酸铜,Copper sulphate pentahydrate
+14,chemicals,1524,二丙二醇甲醚,Dipropylene glycol methyl ether
+14,chemicals,1525,吗啉,Morpholine
+14,chemicals,1526,丙烯酸羟丙酯,Hydroxypropyl acrylate
+14,chemicals,1527,三羟甲基丙烷,Trimethylolpropane
+14,chemicals,1528,二甲基亚砜,Dimethyl sulfoxide (DMSO)
+14,chemicals,1529,复合碱,Composite alkali
+14,chemicals,1531,吡啶,Pyridine
+14,chemicals,1532,环己胺,Cyclohexylamine
+14,chemicals,1533,过碳酸钠,Sodium percarbonate
+14,chemicals,1535,甲基环己烷,Methylcyclohexane
+14,chemicals,1537,三氯化铁,Ferric chloride
+14,chemicals,1538,硫化钠,Sodium sulfide
+14,chemicals,1539,无水亚硫酸钠,Sodium sulfite anhydrous
+14,chemicals,1540,五水偏硅酸钠,Sodium metasilicate pentahydrate
+14,chemicals,1541,甲基丙二醇,"2-Methyl-1,3-propanediol"
+14,chemicals,1542,碱式氯化铝,Basic aluminium chloride
+14,chemicals,1543,醋酸正丙酯,n-Propyl acetate
+14,chemicals,1544,AES,AES
+14,chemicals,1546,异辛酸,2-Ethylhexanoic acid
+14,chemicals,1547,无水硫酸钠,Sodium sulphate anhydrous
+14,chemicals,1549,2-甲基四氢呋喃,2-Methyltetrahydrofuran
+14,chemicals,1551,石油醚,Petroleum ether
+14,chemicals,1553,草酸二乙酯,Diethyl oxalate
+14,chemicals,1554,醋酸异丙酯,Isopropyl acetate
+14,chemicals,1555,二甲胺水溶液,Dimethylamine solution
+14,chemicals,1556,氢溴酸,Hydrobromic acid
+14,chemicals,1558,油酸,Oleic acid
+14,chemicals,1559,硅藻土,Diatomite
+14,chemicals,1560,二乙二醇二甲醚,Diethylene glycol dimethyl ether
+14,chemicals,1562,次磷酸,Hypophosphorous acid
+14,chemicals,1565,分子筛,Molecular sieve
+14,chemicals,1567,二乙二醇甲醚,Diethylene glycol methyl ether
+14,chemicals,1571,异丙醚,Diisopropyl ether
+14,chemicals,1573,叔丁醇钠,Sodium tert-butoxide
+14,chemicals,1574,丙烯酸羟乙酯,Hydroxyethyl acrylate
+14,chemicals,1577,三光气,Triphosgene
+14,chemicals,1579,EDTA四钠,EDTA tetrasodium
+14,chemicals,1582,七水硫酸锌,Zinc sulphate heptahydrate
+14,chemicals,1583,无水三氯化铝,Aluminium chloride anhydrous
+14,chemicals,1584,氢碘酸,Hydroiodic acid
+14,chemicals,1585,亚硝酸钠,Sodium nitrite
+14,chemicals,1587,氯化苯,Chlorobenzene (氯化苯 listing)
+14,chemicals,1588,磷酸氢二钾,Dipotassium phosphate
+14,chemicals,1589,氯代正丁烷,1-Chlorobutane
+14,chemicals,1591,衣康酸,Itaconic acid
+14,chemicals,1592,乙酰乙酸乙酯,Ethyl acetoacetate
+14,chemicals,1593,富马酸,Fumaric acid
+14,chemicals,1594,正己烷,n-Hexane
+14,chemicals,1595,丙烯酸叔丁酯,tert-Butyl acrylate
+14,chemicals,1596,间甲苯胺,m-Toluidine
+14,chemicals,1597,甲酰胺,Formamide
+14,chemicals,1599,甲醇钠,Sodium methoxide
+14,chemicals,1600,二甲基二硫,Dimethyl disulfide
+14,chemicals,1601,邻二氯苯,o-Dichlorobenzene
+14,chemicals,1602,二甲基环己烷,Dimethylcyclohexane
+14,chemicals,1603,乙二胺四乙酸二钠,EDTA disodium
+14,chemicals,1604,乳酸,Lactic acid
+14,chemicals,1605,乙酰乙酸甲酯,Methyl acetoacetate
+14,chemicals,1607,三丙二醇甲醚,Tripropylene glycol methyl ether
+14,chemicals,1608,间氨基苯酚,m-Aminophenol
+14,chemicals,1609,三乙烯四胺,Triethylenetetramine
+14,chemicals,1610,二异丙胺,Diisopropylamine
+14,chemicals,1611,EGDA,EGDA
+14,chemicals,1612,1-溴丁烷,1-Bromobutane
+14,chemicals,1613,二正丁胺,Di-n-butylamine
+14,chemicals,1614,二乙胺,Diethylamine
+14,chemicals,1615,丙烯酰胺,Acrylamide
+14,chemicals,1616,三氯乙酸甲酯,Methyl trichloroacetate
+14,chemicals,1618,软水盐,Water softener salt
+14,chemicals,1619,七水硫酸镁,Magnesium sulphate heptahydrate
+14,chemicals,1621,GMA,GMA (glycidyl methacrylate)
+14,chemicals,1623,氯化亚砜,Thionyl chloride
+14,chemicals,1624,白凡士林,White petrolatum
+14,chemicals,1625,氧化钙（生石灰）,Calcium oxide (quicklime)
+14,chemicals,1626,三甲苯,Trimethylbenzene
+14,chemicals,1630,三水醋酸钠,Sodium acetate trihydrate
+14,chemicals,1631,无烟煤滤料,Anthracite filter media
+14,chemicals,1633,苄基三乙基氯化铵,Benzyltriethylammonium chloride
+14,chemicals,1634,二丙酮醇,Diacetone alcohol
+14,chemicals,1635,乙二醇叔丁基醚,Ethylene glycol tert-butyl ether
+14,chemicals,1636,三乙二醇丁醚,Triethylene glycol butyl ether
+14,chemicals,1637,甲基丙烯酸羟乙酯,Hydroxyethyl methacrylate
+14,chemicals,1638,聚合硫酸铝,Polyaluminium sulphate
+14,chemicals,1639,溴化钠,Sodium bromide
+14,chemicals,1640,甲基丙烯酸乙酯,Ethyl methacrylate
+14,chemicals,1641,二甲基乙醇胺,Dimethylethanolamine
+14,chemicals,1642,过硼酸钠,Sodium perborate
+14,chemicals,1644,环戊酮,Cyclopentanone
+14,chemicals,1645,对氯苯胺,p-Chloroaniline
+14,chemicals,1646,叔十二硫醇,tert-Dodecyl mercaptan
+14,chemicals,1647,邻甲苯胺,o-Toluidine
+14,chemicals,1649,碘化钠,Sodium iodide
+14,chemicals,1650,碘化钾,Potassium iodide
+14,chemicals,1651,OP-10,OP-10
+14,chemicals,1652,焦磷酸钾,Potassium pyrophosphate
+14,chemicals,1653,氯苯,Chlorobenzene
+14,chemicals,1654,AIBN,AIBN
+14,chemicals,1655,精萘,Refined naphthalene
+14,chemicals,1656,三乙二醇,Triethylene glycol
+14,chemicals,1657,甲基丙烯酸羟丙酯,Hydroxypropyl methacrylate
+14,chemicals,1659,D40,D40 solvent
+14,chemicals,1660,碘,Iodine
+14,chemicals,1661,硫酸羟胺,Hydroxylamine sulfate
+14,chemicals,1663,四丁基溴化铵,Tetrabutylammonium bromide
+14,chemicals,1664,苯乙酮,Acetophenone
+14,chemicals,1666,乙二醛水溶液,Glyoxal solution
+14,chemicals,1667,二乙二醇丁醚醋酸酯,Diethylene glycol butyl ether acetate
+14,chemicals,1668,硫酸二乙酯,Diethyl sulfate
+14,chemicals,1670,十二烷基苯磺酸钠,Sodium dodecylbenzene sulfonate
+14,chemicals,1671,甲酸乙酯,Ethyl formate
+14,chemicals,1673,NP-10,NP-10
+14,chemicals,1674,环氧环己烷,Cyclohexene oxide
+14,chemicals,1676,丙二酸二甲酯,Dimethyl malonate
+14,chemicals,1677,对苯醌,p-Benzoquinone
+14,chemicals,1678,邻氨基苯酚,o-Aminophenol
+14,chemicals,1679,邻硝基甲苯,o-Nitrotoluene
+14,chemicals,1682,D80,D80 solvent
+14,chemicals,1683,丙二酸二乙酯,Diethyl malonate
+14,chemicals,1684,N-甲基二乙醇胺,N-Methyldiethanolamine (MDEA)
+14,chemicals,1686,N-甲基吗啉,N-Methylmorpholine
+14,chemicals,1688,叔丁胺,tert-Butylamine
+14,chemicals,1689,三氟乙酸,Trifluoroacetic acid
+14,chemicals,1690,硫酰氯,Sulfuryl chloride
+14,chemicals,1691,乙二醇二甲醚,Ethylene glycol dimethyl ether
+14,chemicals,1692,亚氯酸钠,Sodium chlorite
+14,chemicals,1696,二异丁烯,Diisobutylene
+14,chemicals,1697,正辛醇,n-Octanol
+14,chemicals,1699,丁二酸酐,Succinic anhydride
+14,chemicals,1700,间甲基苯甲酸,m-Toluic acid
+14,chemicals,1702,醋酸精甲酯,Methyl acetate (refined)
+14,chemicals,1703,丁酮肟,Methyl ethyl ketoxime
+14,chemicals,1704,异辛酸钠,Sodium 2-ethylhexanoate
+14,chemicals,1705,酒石酸,Tartaric acid
+14,chemicals,1706,碘化铵,Ammonium iodide
+14,chemicals,1707,草酰氯,Oxalyl chloride
+14,chemicals,1708,对氯间二甲苯酚,PCMX (chloroxylenol)
+14,chemicals,1709,钛酸正丁酯,Tetrabutyl titanate
+14,chemicals,1710,碳酸二乙酯,Diethyl carbonate
+14,chemicals,1711,对叔丁基苯甲酸,p-tert-Butylbenzoic acid
+14,chemicals,1712,硫氰酸钠,Sodium thiocyanate
+14,chemicals,1714,乙酰丙酮,Acetylacetone
+14,chemicals,1715,正丙醛,Propionaldehyde
+14,chemicals,1718,异丁酸,Isobutyric acid
+14,chemicals,1719,过氧化氢叔丁醇,tert-Butyl hydroperoxide
+14,chemicals,1721,"3,5-二氯苯胺","3,5-Dichloroaniline"
+14,chemicals,1722,环氧大豆油,Epoxidized soybean oil
+14,chemicals,1725,癸二酸二辛酯,Dioctyl sebacate
+14,chemicals,1726,氯化锌,Zinc chloride
+14,chemicals,1727,双氰胺,Dicyandiamide
+14,chemicals,1728,羟基乙酸,Glycolic acid
+14,chemicals,1729,丁二酸二钠,Disodium succinate
+14,chemicals,1731,"2,4-二氯苯甲醛","2,4-Dichlorobenzaldehyde"
+14,chemicals,1732,二甲胺盐酸盐,Dimethylamine hydrochloride
+14,chemicals,1733,对苯二酚,Hydroquinone
+14,chemicals,1734,间硝基甲苯,m-Nitrotoluene
+14,chemicals,1735,丁二酸二甲酯,Dimethyl succinate
+14,chemicals,1736,四甲基乙二胺,Tetramethylethylenediamine (TMEDA)
+14,chemicals,1737,仲丁醇,sec-Butanol
+14,chemicals,1739,1.4二氧六环,"1,4-Dioxane"
+14,chemicals,1740,十六酸(棕榈酸),Palmitic acid
+14,chemicals,1742,环丁砜,Sulfolane
+14,chemicals,1743,三乙醇胺硼酸酯,Triethanolamine borate
+14,chemicals,1744,五水硼砂,Borax pentahydrate
+14,chemicals,1746,异丁酰氯,Isobutyryl chloride
+14,chemicals,1747,五氯化磷,Phosphorus pentachloride
+14,chemicals,1748,"2,4－二氯苯胺","2,4-Dichloroaniline"
+14,chemicals,1750,二水氯化铜,Copper chloride dihydrate
+14,chemicals,1753,亚磷酸二甲酯,Dimethyl phosphite
+14,chemicals,1755,乙醇钠,Sodium ethoxide
+14,chemicals,1756,正戊腈,Valeronitrile
+14,chemicals,1757,氢氧化铜,Copper hydroxide
+14,chemicals,1758,一甲基三氯硅烷,Methyltrichlorosilane
+14,chemicals,1759,二异丙醇胺（DIPA）,Diisopropanolamine (DIPA)
+14,chemicals,1760,2-氯丙烯腈,2-Chloroacrylonitrile
+14,chemicals,1762,磷酸氢二铵,Diammonium phosphate (DAP)
+14,chemicals,1765,七水硫酸亚铁,Ferrous sulphate heptahydrate
+14,chemicals,1773,六氟磷酸锂(电池级),Lithium hexafluorophosphate (battery grade)
+14,chemicals,1776,次氯酸钠(华东),Sodium hypochlorite (East China)
+15,rubber_plastics,102,PA6,PA6
+15,rubber_plastics,107,PVC,PVC
+15,rubber_plastics,172,PC,Polycarbonate (PC)
+15,rubber_plastics,173,PET,PET
+15,rubber_plastics,295,HDPE,HDPE
+15,rubber_plastics,334,LDPE,LDPE
+15,rubber_plastics,358,顺丁橡胶,Polybutadiene rubber (BR)
+15,rubber_plastics,388,丁苯橡胶,Styrene-butadiene rubber (SBR)
+15,rubber_plastics,435,LLDPE,LLDPE
+15,rubber_plastics,465,PS,Polystyrene (PS)
+15,rubber_plastics,586,天然橡胶,Natural rubber
+15,rubber_plastics,713,ABS,ABS
+15,rubber_plastics,718,PP(拉丝),PP (raffia)
+15,rubber_plastics,893,丁腈橡胶,Nitrile rubber (NBR)
+15,rubber_plastics,1224,PA66,PA66
+15,rubber_plastics,1311,PP(纤维),PP (fibre grade)
+15,rubber_plastics,1326,EVA,EVA
+15,rubber_plastics,1328,PMMA,PMMA
+16,textiles,344,皮棉,Lint cotton
+16,textiles,356,PTA,PTA
+16,textiles,902,氨纶,Spandex
+16,textiles,904,棉纱21S,Cotton yarn 21S
+16,textiles,910,锦纶DTY,Nylon DTY
+16,textiles,911,锦纶FDY,Nylon FDY
+16,textiles,914,锦纶POY,Nylon POY
+16,textiles,946,人棉纱,Rayon yarn
+16,textiles,976,涤纶短纤,Polyester staple fibre
+16,textiles,1005,涤纶FDY,Polyester FDY
+16,textiles,1006,涤纶POY,Polyester POY
+16,textiles,1007,涤纶DTY,Polyester DTY
+16,textiles,1017,粘胶短纤1.2D,Viscose staple fibre 1.2D
+16,textiles,1241,32S涤纶纱,Polyester yarn 32S
+16,textiles,1258,棉纱32S,Cotton yarn 32S
+16,textiles,1324,丙烯腈,Acrylonitrile
+17,building_materials,958,阔叶木浆,Hardwood pulp
+17,building_materials,959,玻璃,Glass
+17,building_materials,1022,沥青,Bitumen (asphalt)
+17,building_materials,1053,针叶木浆,Softwood pulp
+17,building_materials,1250,瓦楞原纸,Corrugated medium paper
+17,building_materials,1254,废纸,Waste paper
+17,building_materials,1319,白卡纸,White cardboard
+18,agri,274,玉米,Corn
+18,agri,312,豆粕,Soybean meal
+18,agri,403,大豆油,Soybean oil
+18,agri,564,白糖,White sugar
+18,agri,769,大豆,Soybeans
+18,agri,810,菜籽油,Rapeseed oil
+18,agri,820,棕榈油,Palm oil
+18,agri,936,生猪,Live hogs
+18,agri,1014,菜籽粕,Rapeseed meal
+18,agri,1049,鸡蛋,Eggs
+18,agri,1209,玉米淀粉,Corn starch

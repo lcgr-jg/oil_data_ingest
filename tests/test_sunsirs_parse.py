@@ -24,6 +24,7 @@ def test_parse_product_page():
         source_product_id=437,
         source_url="https://www.sunsirs.com/uk/prodetail-437.html",
         unit="RMB/mt",
+        tax_basis="vat+ct",
     )
     assert len(df) == 2
     assert list(df["product"].unique()) == ["gasoline"]
